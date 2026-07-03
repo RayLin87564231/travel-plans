@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>曼谷旅遊計畫 ✦ 2026.06</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C8963E;--light-gold:#F0D080;--deep-red:#8B1A1A;
+  --cream:#FAF6EF;--parchment:#F2EAD8;--dark:#1A1209;
+  --warm:#5C3D2E;--muted:#8B7355;--text:#2A1A0A;
+  --teal:#2A6B6B;--sky:#E8F4F8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--cream);color:var(--text);font-family:'Noto Sans TC',sans-serif;font-weight:300;line-height:1.7}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(26,18,9,0.95);backdrop-filter:blur(8px);padding:0 20px;display:flex;align-items:center;gap:6px;height:52px;overflow-x:auto;white-space:nowrap}
+.nav-title{color:var(--light-gold);font-family:'Cormorant Garamond',serif;font-size:15px;margin-right:16px;flex-shrink:0}
+.nav-btn{background:none;border:1px solid rgba(200,150,62,0.3);color:var(--light-gold);padding:5px 12px;border-radius:20px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;font-size:11px;font-weight:300;transition:all .25s;flex-shrink:0}
+.nav-btn:hover,.nav-btn.active{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-top:52px;animation:fadeIn .4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* COVER */
+.cover{background:linear-gradient(160deg,#1A0A02 0%,#3D1C08 40%,#2A1209 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden}
+.cover::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8963E' fill-opacity='0.04'%3E%3Cpath d='M30 0l5 10-5 5-5-5zM0 30l10-5 5 5-5 5zM60 30l-10 5-5-5 5-5zM30 60l-5-10 5-5 5 5z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.cover-ornament{color:var(--gold);font-size:32px;margin-bottom:16px;letter-spacing:8px}
+.cover-title{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,8vw,88px);font-weight:300;color:var(--cream);letter-spacing:4px;line-height:1}
+.cover-subtitle{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,3vw,26px);color:var(--light-gold);margin-top:12px;font-style:italic;letter-spacing:2px}
+.cover-divider{width:80px;height:1px;background:var(--gold);margin:28px auto}
+.cover-info{display:flex;gap:40px;flex-wrap:wrap;justify-content:center;margin-bottom:32px}
+.info-item{text-align:center}
+.info-label{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.info-value{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--light-gold)}
+.weather-card{background:rgba(200,150,62,0.1);border:1px solid rgba(200,150,62,0.3);border-radius:12px;padding:16px 28px;margin-top:8px;display:inline-block}
+.weather-icon{font-size:28px;margin-bottom:6px}
+.weather-text{color:var(--cream);font-size:13px;line-height:1.6}
+.start-btn{margin-top:36px;background:var(--gold);color:var(--dark);border:none;padding:14px 40px;border-radius:30px;font-family:'Noto Sans TC',sans-serif;font-size:13px;cursor:pointer;letter-spacing:1px;transition:all .3s;font-weight:500}
+.start-btn:hover{background:var(--light-gold);transform:translateY(-2px)}
+
+/* DAY OVERVIEW GRID */
+.day-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;max-width:700px;margin:24px auto 0;padding:0 20px}
+.day-card{background:rgba(200,150,62,0.08);border:1px solid rgba(200,150,62,0.2);border-radius:10px;padding:12px;cursor:pointer;transition:all .25s;text-align:left}
+.day-card:hover{background:rgba(200,150,62,0.15);border-color:var(--gold)}
+.day-card-num{font-size:10px;color:var(--muted);letter-spacing:2px}
+.day-card-date{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--light-gold);font-weight:400}
+.day-card-theme{font-size:11px;color:var(--cream);margin-top:4px;line-height:1.4}
+
+/* DAY PAGE */
+.day-page{max-width:860px;margin:0 auto;padding:32px 20px 60px}
+.day-header{text-align:center;padding:36px 0 28px;border-bottom:1px solid rgba(200,150,62,0.2);margin-bottom:32px}
+.day-badge{display:inline-block;background:var(--gold);color:var(--dark);font-size:11px;padding:4px 14px;border-radius:20px;letter-spacing:1px;margin-bottom:12px;font-weight:500}
+.day-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,48px);color:var(--dark);font-weight:300;line-height:1.2}
+.day-subtitle{color:var(--muted);font-size:13px;margin-top:8px;letter-spacing:1px}
+.weather-row{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.weather-pill{background:var(--sky);border-radius:20px;padding:5px 14px;font-size:12px;color:var(--teal)}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--gold),rgba(200,150,62,0.2))}
+.tl-item{position:relative;margin-bottom:28px}
+.tl-dot{position:absolute;left:-24px;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid var(--gold);background:var(--cream);z-index:1}
+.tl-dot.food{background:var(--deep-red);border-color:var(--deep-red)}
+.tl-dot.shopping{background:var(--teal);border-color:var(--teal)}
+.tl-time{font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:3px}
+.tl-title{font-size:16px;color:var(--dark);font-weight:400;margin-bottom:4px}
+.tl-desc{font-size:13px;color:var(--warm);line-height:1.6}
+.tl-cost{font-size:11px;color:var(--gold);margin-top:4px}
+
+/* RESTAURANT CARD */
+.rest-card{background:var(--parchment);border-left:3px solid var(--deep-red);border-radius:0 8px 8px 0;padding:14px 16px;margin:8px 0}
+.rest-name{font-size:15px;font-weight:500;color:var(--dark)}
+.rest-name-en{font-size:11px;color:var(--muted);font-family:'Cormorant Garamond',serif;font-style:italic}
+.rest-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+.rest-tag{font-size:11px;color:var(--warm);background:rgba(92,61,46,0.1);padding:2px 8px;border-radius:10px}
+.rest-price{font-size:12px;color:var(--deep-red);font-weight:500}
+.rest-desc{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+/* SHOPPING CARD */
+.shop-card{background:#EBF5F5;border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:14px 16px;margin:8px 0}
+.shop-name{font-size:15px;font-weight:500;color:var(--teal)}
+.shop-desc{font-size:12px;color:#4A7070;margin-top:4px;line-height:1.5}
+
+/* MAP SECTION */
+.map-section{background:var(--parchment);border-radius:16px;padding:20px;margin:28px 0}
+.map-title{font-size:12px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.map-container{background:#E8E0D0;border-radius:10px;overflow:hidden;position:relative}
+.map-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 16px;background:var(--dark);color:var(--light-gold);border-radius:6px;text-decoration:none;font-size:11px;font-family:monospace;transition:all .2s}
+.map-btn:hover{background:var(--warm)}
+
+/* DAILY COST */
+.cost-box{background:linear-gradient(135deg,var(--dark),var(--warm));border-radius:12px;padding:20px 24px;margin-top:32px;color:var(--cream)}
+.cost-title{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--light-gold);margin-bottom:12px}
+.cost-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
+.cost-amount{text-align:right}.cost-thb{display:block}.cost-twd{display:block;font-size:10px;color:rgba(240,208,128,0.6);margin-top:1px}
+.cost-total{font-size:16px;font-weight:500;color:var(--light-gold);margin-top:8px;display:flex;justify-content:space-between}
+.cost-note{font-size:11px;color:var(--muted);margin-top:6px}
+
+/* TIP BOX */
+.tip-box{background:#FFF9EE;border:1px solid rgba(200,150,62,0.3);border-radius:10px;padding:14px 18px;margin:16px 0;display:flex;gap:12px}
+.tip-icon{font-size:20px;flex-shrink:0}
+.tip-text{font-size:13px;color:var(--warm);line-height:1.6}
+
+/* HOTEL PAGE */
+.hotel-page{max-width:860px;margin:0 auto;padding:40px 20px 60px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--dark);margin-bottom:8px}
+.section-sub{color:var(--muted);font-size:13px;margin-bottom:32px;letter-spacing:1px}
+.hotel-card{background:var(--parchment);border-radius:16px;padding:24px;margin-bottom:20px;border:1px solid rgba(200,150,62,0.15)}
+.hotel-rank{font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+.hotel-name{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--dark);margin:4px 0}
+.hotel-area{font-size:12px;color:var(--muted);margin-bottom:12px}
+.hotel-features{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.hotel-feat{background:rgba(200,150,62,0.1);color:var(--warm);font-size:11px;padding:4px 10px;border-radius:10px}
+.hotel-price{font-size:15px;color:var(--deep-red);font-weight:500}
+.hotel-why{font-size:13px;color:var(--warm);line-height:1.6;margin-top:8px;padding-top:8px;border-top:1px solid rgba(200,150,62,0.15)}
+
+/* TIPS PAGE */
+.tips-page{max-width:860px;margin:0 auto;padding:40px 20px 60px}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.tips-card{background:var(--parchment);border-radius:14px;padding:22px}
+.tips-card-icon{font-size:28px;margin-bottom:10px}
+.tips-card-title{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--dark);margin-bottom:10px}
+.tips-card-body{font-size:13px;color:var(--warm);line-height:1.8}
+.tips-card-body li{margin-left:16px;margin-bottom:4px}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .cover-info{gap:20px}
+  .day-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="nav-title">✦ BKK 2026</span>
+  <button class="nav-btn active" onclick="showPage('cover')">首頁</button>
+  <button class="nav-btn" onclick="showPage('day1')">Day 1</button>
+  <button class="nav-btn" onclick="showPage('day2')">Day 2</button>
+  <button class="nav-btn" onclick="showPage('day3')">Day 3</button>
+  <button class="nav-btn" onclick="showPage('day4')">Day 4</button>
+  <button class="nav-btn" onclick="showPage('day5')">Day 5</button>
+  <button class="nav-btn" onclick="showPage('day6')">Day 6</button>
+  <button class="nav-btn" onclick="showPage('hotel')">住宿</button>
+  <button class="nav-btn" onclick="showPage('tips')">實用資訊</button>
+</nav>
+
+<!-- ══════════ COVER ══════════ -->
+<div id="cover" class="page active">
+  <div class="cover">
+    <div class="cover-ornament">✦ ✦ ✦</div>
+    <div class="cover-title">曼谷</div>
+    <div class="cover-title" style="font-size:clamp(28px,5vw,52px);margin-top:4px;color:var(--light-gold)">BANGKOK</div>
+    <div class="cover-subtitle">微笑之城 · 美食天堂 · 購物樂園</div>
+    <div class="cover-divider"></div>
+
+    <div class="cover-info">
+      <div class="info-item">
+        <div class="info-label">出發日期</div>
+        <div class="info-value">6 / 22</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">回程日期</div>
+        <div class="info-value">6 / 27</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">旅行天數</div>
+        <div class="info-value">5 夜</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">同行人數</div>
+        <div class="info-value">4 人</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">機票（每人）</div>
+        <div class="info-value">NT$ 11,363</div>
+      </div>
+    </div>
+
+    <div class="weather-card">
+      <div class="weather-icon">🌦️</div>
+      <div class="weather-text">
+        <strong style="color:var(--light-gold)">六月下旬 · 雨季</strong><br>
+        白天最高 <b>34°C</b>，夜間約 <b>27°C</b><br>
+        午後偶有雷陣雨，來得快去得快<br>
+        <span style="color:var(--gold);font-size:11px">☂ 建議隨身攜帶折疊傘</span>
+      </div>
+    </div>
+
+    <div class="day-grid">
+      <div class="day-card" onclick="showPage('day1')">
+        <div class="day-card-num">DAY 1 · 6/22</div>
+        <div class="day-card-date">週一</div>
+        <div class="day-card-theme">✈️ 抵達素坤逸<br>🌅 班嘉奇蒂夕陽</div>
+      </div>
+      <div class="day-card" onclick="showPage('day2')">
+        <div class="day-card-num">DAY 2 · 6/23</div>
+        <div class="day-card-date">週二</div>
+        <div class="day-card-theme">🛕 大皇宮文化<br>📸 松瓦路 × 唐人街</div>
+      </div>
+      <div class="day-card" onclick="showPage('day3')">
+        <div class="day-card-num">DAY 3 · 6/24</div>
+        <div class="day-card-date">週三</div>
+        <div class="day-card-theme">🛍️ ICONSIAM<br>Jodd Fairs 夜市</div>
+      </div>
+      <div class="day-card" onclick="showPage('day4')">
+        <div class="day-card-num">DAY 4 · 6/25</div>
+        <div class="day-card-date">週四</div>
+        <div class="day-card-theme">🛒 暹羅購物天堂<br>自由收尾</div>
+      </div>
+      <div class="day-card" onclick="showPage('day5')">
+        <div class="day-card-num">DAY 5 · 6/26</div>
+        <div class="day-card-date">週五</div>
+        <div class="day-card-theme">🍯 After You<br>EmQuartier 採買</div>
+      </div>
+      <div class="day-card" onclick="showPage('day6')">
+        <div class="day-card-num">DAY 6 · 6/27</div>
+        <div class="day-card-date">週六</div>
+        <div class="day-card-theme">🥭 Or Tor Kor<br>早市 → 返台</div>
+      </div>
+    </div>
+
+    <button class="start-btn" onclick="showPage('day1')">開始探索 →</button>
+  </div>
+</div>
+
+<!-- ══════════ DAY 1 ══════════ -->
+<div id="day1" class="page">
+  <div class="day-page">
+    <div class="day-header">
+      <div class="day-badge">DAY 1 · 2026年6月22日 週一</div>
+      <div class="day-title">抵達！素坤逸初探</div>
+      <div class="day-subtitle">Suvarnabhumi → Sukhumvit · 班嘉奇蒂夕陽 · Terminal 21 初探</div>
+      <div class="weather-row">
+        <span class="weather-pill">🌤 最高 34°C</span>
+        <span class="weather-pill">🌧 午後雷陣雨</span>
+        <span class="weather-pill">💧 濕度高，輕便穿著</span>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">✈️</div>
+      <div class="tip-text"><strong>今日重點：</strong>10:40 落地，4 人帶行李建議直接叫 <strong>Grab 或計程車</strong>到 TRIBE Living（約 450–550 ฿ 整台車，比 ARL 方便且划算）。飯店 <strong>14:00 才能 check-in</strong>，先在前台寄放行李，去附近吃個午飯補充體力；14:00 回來入住整頓，17:00 出發到班嘉奇蒂公園看夕陽，18:30 步行 10 分鐘到 Terminal 21 吃 PIER 21 晚餐！</div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">10:40</div>
+        <div class="tl-title">🛬 Suvarnabhumi 機場落地</div>
+        <div class="tl-desc">
+          入境後換泰銖（建議換 5,000–8,000 ฿/人，機場匯率尚可）。<br><br>
+          <strong>🚖 推薦：Grab 或計程車直達 TRIBE Living</strong>（4 人帶行李最划算）<br>
+          出入境大廳出口後叫 Grab App（設定飯店地址 122 Soi Sukhumvit 39），或走到 2 樓計程車排班區，告知司機需走高速公路。費用：計費錶 ~350–400 ฿ + 75 ฿ 高速 + 50 ฿ 機場加成 = <strong>約 475–525 ฿ 整台車</strong>（4 人均攤僅 ~120–130 ฿/人），車程 40–55 分鐘。<br><br>
+          <strong>🚆 替代：機場快鐵（ARL）+ BTS</strong><br>
+          ARL 至 Phaya Thai 站（45 ฿）→ 轉 BTS Sukhumvit Line → <strong>Phrom Phong 站（E5）</strong>下車（~38 ฿）→ 步行約 10–12 分鐘到飯店。適合輕裝旅行，但 4 人大行李較不便。
+        </div>
+        <div class="tl-cost">💰 Grab/計程車整台約 475–525 ฿（≈ NT$413–456）；ARL+BTS 約 83 ฿/人（≈ NT$72）</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">12:30</div>
+        <div class="tl-title">🏨 TRIBE Living Bangkok Sukhumvit 39 — 寄放行李</div>
+        <div class="tl-desc">
+          📍 122 Soi Sukhumvit 39, Sukhumvit Rd（近 BTS Phrom Phong 站）<br>
+          ☎️ +66 2 261 3939 ｜ LINE 官方帳號可聯繫<br><br>
+          <strong>⏰ 官方 Check-in 時間：14:00</strong>（Check-out 12:00）<br>
+          12:30 抵達時房間通常尚未準備好。建議：到 Front Desk 辦理 <strong>行李寄存（Luggage Storage）</strong>，可請他們確認是否有機會提前 check-in。寄好行李後換身便裝出門吃午飯，14:00 再回來正式入住！
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">13:30 · 午餐</div>
+        <div class="tl-title">🍜 飯店附近隨意吃 — 7-Eleven 或街邊小店</div>
+        <div class="tl-desc">第一天剛落地、行李還沒安頓好，不需要大費周章。樓下 7-Eleven 買個鮮食飯糰、關東煮，或走到附近的街邊小吃店吃碗冬蔭功麵、炒飯打底，保留體力和胃口留給晚上 PIER 21！</div>
+        <div class="tl-cost">💰 便利商店或街邊約 50–100 ฿（≈ NT$44–87）</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">14:30</div>
+        <div class="tl-title">😴 TRIBE Living 正式 Check-in & 休息</div>
+        <div class="tl-desc">14:00 房間開放入住，取回行李、辦理入住手續。換上輕便衣物、洗把臉，房間有獨立浴缸（泡澡打算晚上再享受），泳池、Onsen 設施都在飯店內。稍作休息，15:30 出門！</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">15:30 · 下午咖啡</div>
+        <div class="tl-title">☕ PAGA Microroastery</div>
+        <div class="rest-card">
+          <div class="rest-name">PAGA Microroastery</div>
+          <div class="rest-name-en">45/1 Soi Sukhumvit 31 · BTS Asok 步行約 10 分鐘</div>
+          <div class="rest-meta">
+            <span class="rest-tag">精品咖啡</span>
+            <span class="rest-tag">泰國本地烘焙</span>
+            <span class="rest-price">咖啡約 120–180 ฿（≈ NT$104–157）</span>
+          </div>
+          <div class="rest-desc">曼谷知名精品咖啡館，自家烘焙豆、空間設計感十足。落地第一杯咖啡，消除飛機疲勞，邊喝邊規劃接下來的行程。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">16:30</div>
+        <div class="tl-title">🏛️ QSNCC 皇后詩麗吉國家會議中心</div>
+        <div class="shop-card">
+          <div class="shop-name">Queen Sirikit National Convention Center（QSNCC）</div>
+          <div class="shop-desc">2022 年翻新落成，現代主義建築外觀極具氣勢，就在班嘉奇蒂公園正旁邊。值得在外面拍張照、欣賞建築，不需要進去，純粹走過去感受一下，再順道進公園等夕陽。</div>
+        </div>
+        <div class="tl-cost">💰 免費（建築外觀參觀）</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot shopping"></div>
+        <div class="tl-time">17:00</div>
+        <div class="tl-title">🌅 班嘉奇蒂公園（Benchakitti Park）看夕陽</div>
+        <div class="shop-card">
+          <div class="shop-name">Benchakitti Forest Park（สวนเบญจกิติ）</div>
+          <div class="shop-desc">曼谷市中心難得的大型城市公園，2022 年擴建後有美麗的人工湖、木棧道與大片草地。傍晚涼風吹來，湖面倒映夕陽，是擺脫商場人潮、感受曼谷另一面的最佳去處。從 TRIBE Living 叫 Grab 約 5–10 分鐘（50–80 ฿）直達，或步行約 20 分鐘。</div>
+        </div>
+        <div class="tl-desc" style="margin-top:8px">沿湖畔木棧道慢慢散步，拍湖景夕陽照，6 月日落約 18:30 左右。公園免費入場，是曼谷人傍晚遛狗跑步的在地日常。</div>
+        <div class="tl-cost">💰 免費入場</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">18:30 · 晚餐</div>
+        <div class="tl-title">🍜 Terminal 21 美食街 PIER 21</div>
+        <div class="rest-card">
+          <div class="rest-name">PIER 21 食堂</div>
+          <div class="rest-name-en">Terminal 21 Asok — 5F Food Court · 步行 10 分鐘</div>
+          <div class="rest-meta">
+            <span class="rest-tag">泰式料理</span>
+            <span class="rest-tag">大眾化平價</span>
+            <span class="rest-price">每人約 60–120 ฿（≈ NT$52–104）</span>
+          </div>
+          <div class="rest-desc">從班嘉奇蒂公園步行約 10 分鐘直達 Terminal 21。PIER 21 是曼谷最有名的平價美食街，炒粿條、冬蔭功麵、泰式綠咖哩配飯，每樣都是銅板價！第一餐先暖身，明天開始再大吃！</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot shopping"></div>
+        <div class="tl-time">19:30</div>
+        <div class="tl-title">🛍️ Terminal 21 隨意逛 & 夜間收尾</div>
+        <div class="tl-desc">吃飽飯在 Terminal 21 各樓層主題商場隨意走走（每層都是不同國家主題，很好逛），不想買也可以只是感受氛圍。搭 BTS Asok → Phrom Phong（一站，3 分鐘）再步行 12 分鐘，或直接從 Terminal 21 步行約 20 分鐘回 TRIBE Living。早點休息，明天要去大皇宮！</div>
+      </div>
+    </div>
+
+    <!-- MAP DAY 1 -->
+    <div class="map-section">
+      <div class="map-title">📍 今日路線示意</div>
+      <div class="map-container">
+        <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+          <rect width="560" height="220" fill="#E8E0D0"/>
+          <!-- 路線線條 -->
+          <polyline points="100,100 200,110 320,110 430,120 500,115" fill="none" stroke="#C8963E" stroke-width="2" stroke-dasharray="6,4" opacity="0.7"/>
+          <!-- 機場 -->
+          <circle cx="60" cy="100" r="10" fill="#C8963E"/>
+          <text x="60" y="80" text-anchor="middle" font-size="10" fill="#5C3D2E" font-family="sans-serif">✈️</text>
+          <text x="60" y="128" text-anchor="middle" font-size="9" fill="#5C3D2E" font-family="sans-serif">機場</text>
+          <!-- Hotel -->
+          <circle cx="200" cy="110" r="9" fill="#2A6B6B"/>
+          <text x="200" y="90" text-anchor="middle" font-size="9" fill="#5C3D2E" font-family="sans-serif">飯店休息</text>
+          <!-- Benchakitti Park -->
+          <circle cx="340" cy="105" r="12" fill="#2A6B6B"/>
+          <text x="340" y="83" text-anchor="middle" font-size="9" fill="#5C3D2E" font-family="sans-serif">班嘉奇蒂公園</text>
+          <text x="340" y="124" text-anchor="middle" font-size="9" fill="#2A6B6B" font-family="sans-serif">🌅 夕陽</text>
+          <!-- Terminal 21 -->
+          <circle cx="470" cy="110" r="11" fill="#8B1A1A"/>
+          <text x="470" y="90" text-anchor="middle" font-size="9" fill="#5C3D2E" font-family="sans-serif">Terminal 21</text>
+          <text x="470" y="130" text-anchor="middle" font-size="9" fill="#8B1A1A" font-family="sans-serif">🍜 PIER 21</text>
+          <text x="405" y="100" text-anchor="middle" font-size="8" fill="#8B7355" font-family="sans-serif">步行10min →</text>
+          <!-- 圖例 -->
+          <circle cx="20" cy="185" r="5" fill="#C8963E"/><text x="30" y="189" font-size="9" fill="#8B7355" font-family="sans-serif">景點</text>
+          <circle cx="80" cy="185" r="5" fill="#8B1A1A"/><text x="90" y="189" font-size="9" fill="#8B7355" font-family="sans-serif">餐廳</text>
+          <circle cx="140" cy="185" r="5" fill="#2A6B6B"/><text x="150" y="189" font-size="9" fill="#8B7355" font-family="sans-serif">公園/飯店</text>
+          <!-- 交通標示 -->
+          <text x="280" y="212" text-anchor="middle" font-size="8" fill="#8B7355" font-family="sans-serif">MRT Blue Line + 步行串聯</text>
+        </svg>
+      </div>
+      <a href="https://www.google.com/maps/dir/Suvarnabhumi+Airport/TRIBE+Living+Bangkok+Sukhumvit+39/PAGA+Microroastery+Bangkok/Queen+Sirikit+National+Convention+Center+Bangkok/Benchakitti+Forest+Park+Bangkok/Terminal+21+Asok+Bangkok" target="_blank" rel="noopener" class="map-btn">📍 在 Google Maps 開啟 · Day 1 路線</a>
+    </div>
+
+    <div class="cost-box">
+      <div class="cost-title">💰 Day 1 預估花費（每人）</div>
+      <div class="cost-row"><span>機場快鐵 + BTS</span><div class="cost-amount"><span class="cost-thb">~80 ฿</span><span class="cost-twd">≈ NT$70</span></div></div>
+      <div class="cost-row"><span>午餐（便利商店 / 街邊）</span><div class="cost-amount"><span class="cost-thb">~80 ฿</span><span class="cost-twd">≈ NT$70</span></div></div>
+      <div class="cost-row"><span>PAGA 咖啡</span><div class="cost-amount"><span class="cost-thb">~150 ฿</span><span class="cost-twd">≈ NT$130</span></div></div>
+      <div class="cost-row"><span>班嘉奇蒂公園 + QSNCC</span><div class="cost-amount"><span class="cost-thb">免費</span><span class="cost-twd">Free</span></div></div>
+      <div class="cost-row"><span>晚餐 PIER 21</span><div class="cost-amount"><span class="cost-thb">~100 ฿</span><span class="cost-twd">≈ NT$87</span></div></div>
+      <div class="cost-row"><span>購物（伴手禮）</span><div class="cost-amount"><span class="cost-thb">~300 ฿</span><span class="cost-twd">≈ NT$261</span></div></div>
+      <div class="cost-total"><span>合計約</span><div class="cost-amount"><span class="cost-thb">~ 710 ฿</span><span class="cost-twd" style="color:rgba(240,208,128,0.8)">≈ NT$ 620</span></div></div>
+      <div class="cost-note">*不含住宿。1 泰銖（฿）≈ NT$ 0.87</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DAY 2 ══════════ -->
+<div id="day2" class="page">
+  <div class="day-page">
+    <div class="day-header">
+      <div class="day-badge">DAY 2 · 2026年6月23日 週二</div>
+      <div class="day-title">大皇宮 × 昭披耶河畔</div>
+      <div class="day-subtitle">舊城文化半日遊 · 松瓦路老街 · 唐人街耀華力夜食</div>
+      <div class="weather-row">
+        <span class="weather-pill">☀️ 上午晴朗</span>
+        <span class="weather-pill">🌧 下午雷陣雨可能</span>
+        <span class="weather-pill">🕘 建議早起避開熱峰</span>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">👗</div>
+      <div class="tip-text"><strong>注意著裝：</strong>進入大皇宮和臥佛寺必須蓋膝蓋、蓋肩膀。穿短褲可在門口借/租長褲，建議直接穿輕薄長褲出門較方便。</div>
+    </div>
+
+    <div class="tip-box" style="border-left-color:#CC4444;background:rgba(180,40,40,0.07)">
+      <div class="tip-icon">🖤</div>
+      <div class="tip-text"><strong style="color:#CC4444">國喪重要提醒（6/23 造訪）：</strong>帕差拉吉蒂雅帕長公主殿下於 6/11 辭世，遺體曾停靈大皇宮內披曼拉塔亞殿。大皇宮 <strong>6/19 後已重新開放旅客</strong>，你們 6/23 到訪時可正常進入。現場氛圍莊嚴肅穆，請全程輕聲細語，<strong>嚴禁在任何王室儀式或紀念布置旁拍照錄影</strong>，著深色或素雅服裝為佳。</div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">09:00</div>
+        <div class="tl-title">🛕 大皇宮（Grand Palace）</div>
+        <div class="tl-desc">曼谷最壯觀的皇家建築群，包含玉佛寺（Wat Phra Kaew）。早上9點開放，建議一開門就去，避開人潮和正午烈日。建議遊覽時間約1.5-2小時。<br><br>📌 地址：Na Phra Lan Rd, Phra Borom Maha Ratchawang</div>
+        <div class="tl-cost">💰 門票：500 ฿／人（≈ NT$435）含玉佛寺</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">10:45</div>
+        <div class="tl-title">🛕 臥佛寺 Wat Pho — 5分鐘步行</div>
+        <div class="tl-desc">全長 46 公尺、貼滿金箔的巨大臥佛，是曼谷必看景點之一。也是泰式按摩的發源地，可在此享受正宗按摩。遊覽約 45 分鐘。</div>
+        <div class="tl-cost">💰 門票：100 ฿／人（≈ NT$87）</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">12:30 · 午餐</div>
+        <div class="tl-title">🍜 Tha Tien 碼頭船麵一帶</div>
+        <div class="rest-card">
+          <div class="rest-name">Err Urban Rustic Thai</div>
+          <div class="rest-name-en">ต้นตำรับ · 舊城區 · 近臥佛寺</div>
+          <div class="rest-meta">
+            <span class="rest-tag">創意泰式</span>
+            <span class="rest-tag">米其林必比登</span>
+            <span class="rest-price">每人約 350–500 ฿（≈ NT$305–435）</span>
+          </div>
+          <div class="rest-desc">舊城區的人氣泰式小館，主打傳統泰式風味的現代詮釋。若預算有限，可改去 Tha Chang 碼頭附近的在地船麵店，每碗約 50-80 泰銖超划算。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">14:00</div>
+        <div class="tl-title">⛵ 渡輪前往 Wat Arun（鄭王廟）</div>
+        <div class="tl-desc">在 Tha Tien 碼頭搭渡輪（5 泰銖！）橫渡昭披耶河，抵達對岸的鄭王廟。爬上中央塔眺望曼谷河景，可欣賞對岸大皇宮的壯觀全景。約停留 1 小時。</div>
+        <div class="tl-cost">💰 渡輪：5 ฿（≈ NT$4）；門票：50 ฿（≈ NT$44）</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">15:30</div>
+        <div class="tl-title">🚕 前往松瓦路（Songwat Road）</div>
+        <div class="tl-desc">從鄭王廟渡回 Tha Tien 碼頭，搭計程車前往松瓦路，約 10-15 分鐘、60-80 泰銖。松瓦路和唐人街緊鄰，可以先在這裡拍照逛街，再步行 10 分鐘走到耀華力吃晚餐，完美串聯！</div>
+        <div class="tl-cost">💰 計程車約 60–80 ฿（≈ NT$52–70）</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot shopping"></div>
+        <div class="tl-time">16:00</div>
+        <div class="tl-title">📸 松瓦路（Songwat Road）— 老倉庫街區打卡</div>
+        <div class="shop-card">
+          <div class="shop-name">Songwat Road / ถนนสงวาด（塔拉特諾伊社區）</div>
+          <div class="shop-desc">百年歷史的河邊倉庫街，近年被咖啡廳、藝術工作室和文青小店接手改造，是曼谷最有質感的老街區之一。斑駁牆面上佈滿街頭藝術，騎樓下是別緻的咖啡廳，和唐人街的熱鬧形成完美對比。傍晚光線柔和，是拍照的黃金時段！</div>
+        </div>
+        <div class="tl-desc" style="margin-top:8px">推薦咖啡廳：<strong>The Bookshop BKK</strong>（書店咖啡廳）或 <strong>Warehouse 30</strong>（舊倉庫改建的複合式空間），坐下來喝杯飲料、感受老曼谷氛圍。逛約 1-1.5 小時後步行前往耀華力。</div>
+        <div class="tl-cost">💰 咖啡飲料約 80–150 ฿（≈ NT$70–130）</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">16:30 · 晚餐</div>
+        <div class="tl-title">🪿 Urai Braised Goose（อุไร ห่านพะโล้）— 米其林必比登滷鵝</div>
+        <div class="rest-card">
+          <div class="rest-name">Urai Braised Goose（อุไร ห่านพะโล้）</div>
+          <div class="rest-name-en">935 Songwat Rd · 松瓦路上 · Michelin Bib Gourmand</div>
+          <div class="rest-meta">
+            <span class="rest-tag">潮州滷鵝</span>
+            <span class="rest-tag">米其林必比登</span>
+            <span class="rest-price">每人約 250–420 ฿（≈ NT$217–365）</span>
+          </div>
+          <div class="rest-desc">就在松瓦路上，與下午行程完美銜接。潮州風味老字號滷鵝，鵝肉嫩而不腥、滷汁鮮醇，是曼谷唐人街最難搶的名物。餐點尺寸：小份 250 ฿ / 中份 420 ฿ / 大份 840 ฿，搭白飯享用最對味。⚠️ <strong>僅收現金</strong>，下午班 16:00 開始營業、19:00 打烊，常常提前售完，<strong>強烈建議前一天電話預訂（+66 2 221 4413）</strong>！</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot shopping"></div>
+        <div class="tl-time">18:00</div>
+        <div class="tl-title">🏮 步行至唐人街 — 耀華力金飾街 & Wat Traimit</div>
+        <div class="shop-card">
+          <div class="shop-name">耀華力路（Yaowarat Road）金飾街</div>
+          <div class="shop-desc">從松瓦路步行約 10 分鐘即到。街道兩旁滿是金飾店、廟宇和漢字招牌，極具歷史氛圍。附近的 Wat Traimit（金佛寺）供奉重達 5.5 噸的純金大佛，免費參觀外觀。天黑後霓虹燈全亮，整條街瞬間變得超級熱鬧！</div>
+        </div>
+        <div class="rest-card" style="margin-top:8px">
+          <div class="rest-name">🍞 Yaowarat Toasted Bread（耀華力烤吐司）</div>
+          <div class="rest-name-en">Yaowarat Rd · 唐人街路邊名攤</div>
+          <div class="rest-meta">
+            <span class="rest-tag">奶油烤吐司</span>
+            <span class="rest-tag">在地人氣小吃</span>
+            <span class="rest-price">約 40–60 ฿（≈ NT$35–52）</span>
+          </div>
+          <div class="rest-desc">唐人街超人氣街頭烤吐司，厚片吐司烤得外酥內軟，塗上大量奶油與甜醬，是耀華力路必試小吃之一。邊逛邊吃最對味！</div>
+        </div>
+        <div class="rest-card" style="margin-top:8px">
+          <div class="rest-name">🥢 Pa Tong Go Savoey（ปาท่องโก๋สวย）</div>
+          <div class="rest-name-en">Yaowarat Rd · 唐人街老字號油條攤</div>
+          <div class="rest-meta">
+            <span class="rest-tag">泰式油條</span>
+            <span class="rest-tag">煉乳沾醬</span>
+            <span class="rest-price">約 30–50 ฿（≈ NT$26–44）</span>
+          </div>
+          <div class="rest-desc">耀華力路上的知名老攤，賣的是泰式油條（ปาท่องโก๋），外皮炸得金黃酥脆，搭配甜煉乳或班蘭醬沾著吃，是唐人街夜遊不可錯過的在地味道。</div>
+        </div>
+        <div class="rest-card" style="margin-top:8px">
+          <div class="rest-name">🍜 陳億粿條（Nai Ek Roll Noodles / เจ๊กเม้ง）</div>
+          <div class="rest-name-en">Yaowarat Rd · 唐人街老字號潮州粿條</div>
+          <div class="rest-meta">
+            <span class="rest-tag">潮州粿條</span>
+            <span class="rest-tag">豬雜湯麵</span>
+            <span class="rest-price">約 60–100 ฿（≈ NT$52–87）</span>
+          </div>
+          <div class="rest-desc">耀華力路上的潮州老字號，以清燉豬骨湯底加粿條聞名，湯頭清甜鮮美，配料豐富（豬肉、豬雜、魚丸等）。是唐人街在地人從小吃到大的宵夜首選，晚上越晚越熱鬧。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">20:30</div>
+        <div class="tl-title">🥮 甜點收尾 — 泰式燒仙草 & 芒果糯米</div>
+        <div class="tl-desc">飯後沿著耀華力路繼續閒逛，試試路邊的泰式甜點攤：燒仙草（Chao Kuay）、芒果糯米飯、各式中式糕點。唐人街入夜後最美，人潮、霓虹、香氣全都混在一起，非常值得慢慢逛。叫 <strong>Grab 計程車回 TRIBE Living</strong>（唐人街 → Sukhumvit 39，約 100–150 ฿，15–20 分鐘）最方便。</div>
+        <div class="tl-cost">💰 甜點約 50–100 ฿／人（≈ NT$44–87）</div>
+      </div>
+    </div>
+
+    <!-- MAP DAY 2 -->
+    <div class="map-section">
+      <div class="map-title">📍 今日路線示意（昭披耶河畔）</div>
+      <div class="map-container">
+        <svg viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+          <rect width="560" height="240" fill="#E8E0D0"/>
+          <!-- 河流 -->
+          <path d="M 220,20 Q 200,80 210,130 Q 220,180 200,220" fill="none" stroke="#A0C8D8" stroke-width="18" opacity="0.5"/>
+          <text x="200" y="120" text-anchor="middle" font-size="8" fill="#2A6B6B" font-family="sans-serif">昭披耶河</text>
+          <!-- 路線 -->
+          <polyline points="280,50 280,90 260,110 150,130 310,150 390,155 460,150" fill="none" stroke="#C8963E" stroke-width="2" stroke-dasharray="6,4" opacity="0.7"/>
+          <!-- Grand Palace -->
+          <circle cx="280" cy="50" r="10" fill="#C8963E"/>
+          <text x="310" y="54" font-size="9" fill="#5C3D2E" font-family="sans-serif">大皇宮</text>
+          <!-- Wat Pho -->
+          <circle cx="280" cy="90" r="8" fill="#C8963E"/>
+          <text x="296" y="94" font-size="9" fill="#5C3D2E" font-family="sans-serif">臥佛寺</text>
+          <!-- Lunch -->
+          <circle cx="260" cy="112" r="8" fill="#8B1A1A"/>
+          <text x="270" y="109" font-size="9" fill="#5C3D2E" font-family="sans-serif">午餐</text>
+          <!-- Wat Arun -->
+          <circle cx="150" cy="130" r="9" fill="#C8963E"/>
+          <text x="90" y="134" font-size="9" fill="#5C3D2E" font-family="sans-serif">鄭王廟</text>
+          <!-- Songwat -->
+          <circle cx="330" cy="152" r="9" fill="#2A6B6B"/>
+          <text x="330" y="136" text-anchor="middle" font-size="9" fill="#5C3D2E" font-family="sans-serif">松瓦路</text>
+          <text x="330" y="170" text-anchor="middle" font-size="8" fill="#2A6B6B" font-family="sans-serif">📸 咖啡</text>
+          <!-- Chinatown -->
+          <circle cx="450" cy="150" r="11" fill="#8B1A1A"/>
+          <text x="450" y="134" text-anchor="middle" font-size="9" fill="#5C3D2E" font-family="sans-serif">唐人街</text>
+          <text x="450" y="168" text-anchor="middle" font-size="9" fill="#8B1A1A" font-family="sans-serif">夜遊 🏮</text>
+          <!-- walk label -->
+          <text x="390" y="145" text-anchor="middle" font-size="8" fill="#8B7355" font-family="sans-serif">步行10min</text>
+          <!-- 圖例 -->
+          <circle cx="20" cy="225" r="5" fill="#C8963E"/><text x="30" y="229" font-size="9" fill="#8B7355" font-family="sans-serif">景點</text>
+          <circle cx="80" cy="225" r="5" fill="#8B1A1A"/><text x="90" y="229" font-size="9" fill="#8B7355" font-family="sans-serif">餐廳</text>
+          <circle cx="140" cy="225" r="5" fill="#2A6B6B"/><text x="150" y="229" font-size="9" fill="#8B7355" font-family="sans-serif">BTS站</text>
+        </svg>
+      </div>
+      <a href="https://www.google.com/maps/dir/TRIBE+Living+Bangkok+Sukhumvit+39/Grand+Palace+Bangkok/Wat+Pho+Bangkok/Wat+Arun+Bangkok/Songwat+Road+Bangkok/Yaowarat+Road+Chinatown+Bangkok" target="_blank" rel="noopener" class="map-btn">📍 在 Google Maps 開啟 · Day 2 路線</a>
+    </div>
+
+    <div class="cost-box">
+      <div class="cost-title">💰 Day 2 預估花費（每人）</div>
+      <div class="cost-row"><span>大皇宮門票</span><div class="cost-amount"><span class="cost-thb">500 ฿</span><span class="cost-twd">≈ NT$435</span></div></div>
+      <div class="cost-row"><span>臥佛寺門票</span><div class="cost-amount"><span class="cost-thb">100 ฿</span><span class="cost-twd">≈ NT$87</span></div></div>
+      <div class="cost-row"><span>鄭王廟門票 + 渡輪</span><div class="cost-amount"><span class="cost-thb">55 ฿</span><span class="cost-twd">≈ NT$48</span></div></div>
+      <div class="cost-row"><span>計程車往唐人街</span><div class="cost-amount"><span class="cost-thb">~70 ฿</span><span class="cost-twd">≈ NT$61</span></div></div>
+      <div class="cost-row"><span>午餐</span><div class="cost-amount"><span class="cost-thb">~200 ฿</span><span class="cost-twd">≈ NT$174</span></div></div>
+      <div class="cost-row"><span>晚餐（Urai 滷鵝）</span><div class="cost-amount"><span class="cost-thb">~350 ฿</span><span class="cost-twd">≈ NT$305</span></div></div>
+      <div class="cost-row"><span>甜點 & 夜間小吃</span><div class="cost-amount"><span class="cost-thb">~80 ฿</span><span class="cost-twd">≈ NT$70</span></div></div>
+      <div class="cost-row"><span>MRT / 計程車回飯店</span><div class="cost-amount"><span class="cost-thb">~50 ฿</span><span class="cost-twd">≈ NT$44</span></div></div>
+      <div class="cost-total"><span>合計約</span><div class="cost-amount"><span class="cost-thb">~ 1,455 ฿</span><span class="cost-twd" style="color:rgba(240,208,128,0.8)">≈ NT$ 1,266</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DAY 3 ══════════ -->
+<div id="day3" class="page">
+  <div class="day-page">
+    <div class="day-header">
+      <div class="day-badge">DAY 3 · 2026年6月24日 週三</div>
+      <div class="day-title">ICONSIAM × Jodd Fairs 日</div>
+      <div class="day-subtitle">Or Tor Kor 早市 → 河畔巨型商場 → 17:00 準時衝 Jodd Fairs 火山排骨！</div>
+      <div class="weather-row">
+        <span class="weather-pill">🌤 早上涼爽</span>
+        <span class="weather-pill">☔ 午後有雨可能</span>
+        <span class="weather-pill">🌙 夜晚清爽</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">09:00 · 早餐 / 早市</div>
+        <div class="tl-title">🥭 Or Tor Kor Market（農業部生鮮市場）</div>
+        <div class="rest-card">
+          <div class="rest-name">Or Tor Kor Market（อ.ต.ก. ตลาด）</div>
+          <div class="rest-name-en">Kamphaeng Phet MRT 站旁</div>
+          <div class="rest-meta">
+            <span class="rest-tag">全球十大生鮮市場</span>
+            <span class="rest-tag">CNN 認證</span>
+            <span class="rest-price">早餐 50–100 ฿（≈ NT$44–87）</span>
+          </div>
+          <div class="rest-desc">被 CNN 評選為全球最佳鮮貨市場之一，整潔乾淨、品質極高。必嘗：各種熱帶水果（芒果、山竹、紅毛丹、榴槤）、現做泰式早點、熱帶果汁。體驗曼谷最在地的早晨。</div>
+        </div>
+        <div class="tl-cost">💰 交通：MRT 至 Kamphaeng Phet 站；水果品嘗約 100–200 ฿（≈ NT$87–174）</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot shopping"></div>
+        <div class="tl-time">11:00</div>
+        <div class="tl-title">🏬 ICONSIAM — 昭披耶河畔超級商場</div>
+        <div class="shop-card">
+          <div class="shop-name">ICONSIAM（泰國最大商場之一）</div>
+          <div class="shop-desc">佔地52萬平方公尺的超大商場，擁有東南亞最長噴泉水牆。亮點：<br>
+          ・<strong>SookSiam</strong>（室內浮水市場）：B1，模擬傳統水上市場，各地方特色美食和手工藝<br>
+          ・泰國品牌集合：Naraya、Jim Thompson 絲綢<br>
+          ・河景觀景台：免費拍攝昭披耶河全景<br>
+          交通：搭昭披耶快船至 ICONSIAM 碼頭，或從 Saphan Taksin 搭免費接駁船</div>
+        </div>
+        <div class="tl-cost">💰 交通：免費接駁船；Naraya 包包約 200–800 ฿（≈ NT$174–696）</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">12:30 · 午餐</div>
+        <div class="tl-title">🍽️ ICONSIAM 商場內隨意吃</div>
+        <div class="tl-desc">ICONSIAM 餐廳選擇超多，午餐就在商場內自由覓食，不用特別排隊預約。以下幾間值得留意：</div>
+        <div class="rest-card">
+          <div class="rest-name">🧋 Lung-ngen（ลุงเงิน）— 泰奶名攤</div>
+          <div class="rest-name-en">ICONSIAM 內 · 在地人排隊泰式奶茶</div>
+          <div class="rest-desc">曼谷人氣泰奶攤，奶茶濃醇香甜，CP 值超高，當飲料配餐或飯後甜點都很適合。</div>
+        </div>
+        <div class="rest-card" style="margin-top:8px">
+          <div class="rest-name">🥞 Gram — 舒芙蕾鬆餅</div>
+          <div class="rest-name-en">ICONSIAM 內 · 日系舒芙蕾</div>
+          <div class="rest-desc">來自日本的人氣舒芙蕾鬆餅，口感綿密蓬鬆，可當甜點或輕食午餐。建議平日非尖峰時段前往，等待時間較短。</div>
+        </div>
+        <div class="rest-card" style="margin-top:8px">
+          <div class="rest-name">🍜 Thipsamai（ทิพย์สมัย）— 泰式餐點</div>
+          <div class="rest-name-en">ICONSIAM 分店 · 曼谷老字號泰餐</div>
+          <div class="rest-desc">曼谷百年老字號泰餐廳 Thipsamai 的分店，以正宗泰式料理聞名，在商場內就能吃到道地口味，省去跑到原店排隊的時間。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">14:00</div>
+        <div class="tl-title">🛍️ SookSiam B1 逛逛 & 甜點</div>
+        <div class="tl-desc">吃完飯到 SookSiam（ICONSIAM B1 室內浮水市場）消化散步，買個椰子冰淇淋或芒果糯米飯當飯後甜點，順手看看各府特色伴手禮。輕鬆逛約 30 分鐘後準備去按摩！</div>
+        <div class="tl-cost">💰 甜點小吃約 80–150 ฿／人（≈ NT$70–130）</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">14:30 · 按摩</div>
+        <div class="tl-title">💆 Let's Relax Spa — ICONSIAM 店</div>
+        <div class="rest-card">
+          <div class="rest-name">Let's Relax Spa</div>
+          <div class="rest-name-en">ICONSIAM 4F · 步行 5 分鐘內可達</div>
+          <div class="rest-desc">曼谷知名連鎖精品 Spa，品質穩定、環境舒適。推薦「泰式傳統按摩 120 分鐘」，全身徹底放鬆。按摩結束約 16:30，直接出發前往 Jodd Fairs，17:00 準時到場衝火山排骨！</div>
+          <div class="rest-meta">
+            <span class="rest-tag">⏱ 120 分鐘</span>
+            <span class="rest-tag">需著寬鬆衣物</span>
+          </div>
+        </div>
+        <div class="rest-card" style="margin-top:10px;border-left:3px solid var(--gold);">
+          <div class="rest-name">📱 預約方式</div>
+          <div class="rest-desc">
+            <strong>Klook 線上預訂（推薦）</strong><br>
+            搜尋「Let's Relax Spa Bangkok」，選擇 ICONSIAM 分店，挑選 6/24（週三）15:30 時段，4 人同時預訂。Klook 通常比現場便宜 10–15%，且可免費取消（視方案）。<br><br>
+            <strong>🔗 預訂連結：</strong><br>
+            <a href="https://www.klook.com/activity/1469-lets-relax-spa-bangkok/" target="_blank" rel="noopener" style="color:var(--light-gold);">klook.com → 搜尋 Let's Relax Spa</a><br><br>
+            <strong>注意事項：</strong><br>
+            · 建議出發前 1–2 週預訂，旺季時段搶手<br>
+            · 抵達時出示 Klook QR Code 即可<br>
+            · 建議穿或攜帶寬鬆衣褲（會提供更衣）
+          </div>
+        </div>
+        <div class="tl-cost">💰 泰式按摩 120 分鐘約 1,000–1,200 ฿／人（≈ NT$870–1,044）</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">17:00 ⚡ 準時衝！</div>
+        <div class="tl-title">🌃 Jodd Fairs — 開市第一波直衝火山排骨</div>
+        <div class="rest-card">
+          <div class="rest-name">🔥 火山排骨（Volcano Ribs）攤位</div>
+          <div class="rest-name-en">Jodd Fairs · MRT Thailand Cultural Centre 站步行 5 分鐘</div>
+          <div class="rest-meta">
+            <span class="rest-tag">⏰ 17:00 準時開賣</span>
+            <span class="rest-tag">排隊超快爆</span>
+            <span class="rest-price">火山排骨約 150–200 ฿（≈ NT$130–174）</span>
+          </div>
+          <div class="rest-desc">Jodd Fairs 人氣王！整塊肋排鋪在火燄燒烤架上，視覺效果超震撼。17:00 一開市立刻衝去排隊，晚到半小時隊伍可能就要排 1 小時以上。建議 1-2 人去排隊，其他人分頭去拿其他食物，會合後一起吃！</div>
+        </div>
+        <div class="rest-card" style="margin-top:8px">
+          <div class="rest-name">Jodd Fairs Night Market 其他必吃</div>
+          <div class="rest-name-en">1,500+ 攤位 · 安全整潔 · 深受在地人喜愛</div>
+          <div class="rest-meta">
+            <span class="rest-tag">烤海鮮</span>
+            <span class="rest-tag">椰子冰淇淋</span>
+            <span class="rest-tag">泰式甜品</span>
+            <span class="rest-tag">炒粿條</span>
+          </div>
+          <div class="rest-desc">吃完火山排骨繼續逛，夜市攤位越晚越多。建議逛到 20:30–21:00，搭 <strong>BTS Mo Chit 站（E8）→ Phrom Phong 站（E5）</strong>再步行 12 分鐘回 TRIBE Living；或叫 Grab 直達（約 80–120 ฿）。</div>
+        </div>
+        <div class="tl-cost">💰 交通：MRT Blue Line 至 Thailand Cultural Centre 站（單程約 30–42 ฿ ≈ NT$26–37）</div>
+      </div>
+    </div>
+
+    <div class="map-section">
+      <div class="map-title">📍 今日路線示意</div>
+      <div class="map-container">
+        <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+          <rect width="560" height="220" fill="#E8E0D0"/>
+          <polyline points="80,80 200,100 280,130 360,110 480,90" fill="none" stroke="#C8963E" stroke-width="2" stroke-dasharray="6,4" opacity="0.7"/>
+          <circle cx="80" cy="80" r="10" fill="#C8963E"/>
+          <text x="80" y="60" text-anchor="middle" font-size="9" fill="#5C3D2E" font-family="sans-serif">Or Tor Kor</text>
+          <circle cx="200" cy="100" r="11" fill="#2A6B6B"/>
+          <text x="200" y="80" text-anchor="middle" font-size="9" fill="#5C3D2E" font-family="sans-serif">ICONSIAM</text>
+          <text x="200" y="125" text-anchor="middle" font-size="9" fill="#8B1A1A" font-family="sans-serif">午餐</text>
+          <circle cx="340" cy="110" r="10" fill="#8B1A1A"/>
+          <text x="340" y="90" text-anchor="middle" font-size="9" fill="#5C3D2E" font-family="sans-serif">After You 甜點</text>
+          <circle cx="480" cy="90" r="11" fill="#8B1A1A"/>
+          <text x="480" y="70" text-anchor="middle" font-size="9" fill="#5C3D2E" font-family="sans-serif">Jodd Fairs</text>
+          <text x="480" y="115" text-anchor="middle" font-size="9" fill="#8B1A1A" font-family="sans-serif">夜市晚餐</text>
+          <text x="280" y="200" text-anchor="middle" font-size="8" fill="#8B7355" font-family="sans-serif">使用 MRT Blue Line 串聯各景點</text>
+        </svg>
+      </div>
+      <a href="https://www.google.com/maps/dir/TRIBE+Living+Bangkok+Sukhumvit+39/Or+Tor+Kor+Market+Bangkok/ICONSIAM+Bangkok/Lets+Relax+Spa+ICONSIAM+Bangkok/Jodd+Fairs+Night+Market+Bangkok" target="_blank" rel="noopener" class="map-btn">📍 在 Google Maps 開啟 · Day 3 路線</a>
+    </div>
+
+    <div class="cost-box">
+      <div class="cost-title">💰 Day 3 預估花費（每人）</div>
+      <div class="cost-row"><span>MRT 全日交通</span><div class="cost-amount"><span class="cost-thb">~80 ฿</span><span class="cost-twd">≈ NT$70</span></div></div>
+      <div class="cost-row"><span>Or Tor Kor 水果早餐</span><div class="cost-amount"><span class="cost-thb">~150 ฿</span><span class="cost-twd">≈ NT$130</span></div></div>
+      <div class="cost-row"><span>ICONSIAM 午餐</span><div class="cost-amount"><span class="cost-thb">~200 ฿</span><span class="cost-twd">≈ NT$174</span></div></div>
+      <div class="cost-row"><span>甜點咖啡（After You 等）</span><div class="cost-amount"><span class="cost-thb">~200 ฿</span><span class="cost-twd">≈ NT$174</span></div></div>
+      <div class="cost-row"><span>Let's Relax Spa 按摩 120 分鐘</span><div class="cost-amount"><span class="cost-thb">~1,100 ฿</span><span class="cost-twd">≈ NT$957</span></div></div>
+      <div class="cost-row"><span>Jodd Fairs 晚餐 + 小吃</span><div class="cost-amount"><span class="cost-thb">~300 ฿</span><span class="cost-twd">≈ NT$261</span></div></div>
+      <div class="cost-row"><span>購物（Naraya 等）</span><div class="cost-amount"><span class="cost-thb">~500 ฿</span><span class="cost-twd">≈ NT$435</span></div></div>
+      <div class="cost-total"><span>合計約</span><div class="cost-amount"><span class="cost-thb">~ 2,130 ฿</span><span class="cost-twd" style="color:rgba(240,208,128,0.8)">≈ NT$ 1,853</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DAY 4 ══════════ -->
+<div id="day4" class="page">
+  <div class="day-page">
+    <div class="day-header">
+      <div class="day-badge">DAY 4 · 2026年6月25日 週四</div>
+      <div class="day-title">暹羅購物天堂</div>
+      <div class="day-subtitle">Siam 百貨集中火力 · 購物逛街 · 傍晚自由探索</div>
+      <div class="weather-row">
+        <span class="weather-pill">🌦 午後偶有陣雨</span>
+        <span class="weather-pill">🌇 黃昏景色壯觀</span>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">💡</div>
+      <div class="tip-text"><strong>購物小訣竅：</strong>各大百貨公司對外國遊客提供 VAT Refund（退稅），在同一家店滿 2,000 泰銖可申請退稅，離境前在機場辦理，可退 7% 稅款。記得留收據！</div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">09:30 · 早餐</div>
+        <div class="tl-title">🥞 早餐 — TRIBE Table 或出門後覓食</div>
+        <div class="rest-card">
+          <div class="rest-name">TRIBE Table（飯店內）</div>
+          <div class="rest-name-en">TRIBE Living Bangkok · G 樓 · 加州風格全日餐廳</div>
+          <div class="rest-meta">
+            <span class="rest-tag">早餐供應</span>
+            <span class="rest-tag">加州風味</span>
+            <span class="rest-price">早餐約 200–350 ฿/人（≈ NT$174–305）</span>
+          </div>
+          <div class="rest-desc">出門前在飯店 TRIBE Table 吃早餐，輕鬆出發。加州風格全日餐廳，早餐菜單有蛋料理、烤麵包、沙拉、咖啡。若想節省，樓下 GRAB & GO（24 小時）也有輕食飲料可帶走。搭 BTS Phrom Phong → Siam（5 站）出發！</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot shopping"></div>
+        <div class="tl-time">10:30</div>
+        <div class="tl-title">🛍️ Siam Paragon — 奢華百貨</div>
+        <div class="shop-card">
+          <div class="shop-name">Siam Paragon（暹羅百麗宮）</div>
+          <div class="shop-desc">東南亞最大商場之一，10 層樓，50 萬平方公尺。除了各大奢侈品牌，<strong>Gourmet Market（G 樓）</strong>是必逛的高檔超市，有各種泰國伴手禮、零食、調味料。地下也有泰式美食街。BTS Siam 站直通。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">11:45</div>
+        <div class="tl-title">🙏 四面佛（Erawan Shrine）— 必拜！</div>
+        <div class="tl-desc">就在 BTS Chit Lom 站出口旁、CentralWorld 門口，完全不繞路！泰國最靈驗的四面神明（梵天 Brahma），許多名人、藝人都特地來參拜。備好花環（現場購買約 20 泰銖）和線香，繞行四圈各自許願。氛圍虔誠而熱鬧，是曼谷不可錯過的文化體驗，只需 15-20 分鐘。</div>
+        <div class="tl-cost">💰 花環 + 線香：20–40 ฿（≈ NT$17–35）</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot shopping"></div>
+        <div class="tl-time">12:00</div>
+        <div class="tl-title">🏢 CentralWorld → MBK Center</div>
+        <div class="shop-card">
+          <div class="shop-name">CentralWorld + MBK Center（馬賓克）</div>
+          <div class="shop-desc">CentralWorld 是曼谷最大城市型購物中心，品牌多元。步行至 MBK Center（3C 產品、手機配件、平價服飾），再逛 Siam Square（潮流小店、塗鴉牆）和 Siam Center（泰國設計師品牌集合）。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">13:00 · 午餐</div>
+        <div class="tl-title">🍱 Kub Kao Kub Pla（กับข้าวกับปลา）— 道地家常泰菜</div>
+        <div class="rest-card">
+          <div class="rest-name">Kub Kao Kub Pla（กับข้าวกับปลา）</div>
+          <div class="rest-name-en">Siam Square / CentralWorld 區域 · 家常泰式料理</div>
+          <div class="rest-meta">
+            <span class="rest-tag">道地家常泰菜</span>
+            <span class="rest-tag">在地人推薦</span>
+            <span class="rest-price">每人約 200–400 ฿（≈ NT$174–348）</span>
+          </div>
+          <div class="rest-desc">以道地泰式家常料理聞名，菜色豐富多樣，口味真實不觀光化，是在地人喜愛的午餐選擇。就在 Siam 商圈附近，行程順路。</div>
+        </div>
+        <div class="rest-card" style="margin-top:8px">
+          <div class="rest-name">🥐 Thai Crispy Crepe — 泰式脆皮可麗餅</div>
+          <div class="rest-name-en">附近街頭小吃 · 飯後甜點</div>
+          <div class="rest-desc">飯後可以找找附近的泰式脆皮可麗餅攤，超薄酥脆餅皮包入奶油、班蘭醬或椰絲，是曼谷常見街頭甜點，當作飯後甜點邊走邊吃剛剛好。</div>
+        </div>
+        <div class="rest-card" style="margin-top:8px">
+          <div class="rest-name">🍮 Kanon Siam — 泰式傳統甜點</div>
+          <div class="rest-name-en">Siam 商圈 · 泰國古早味糕點</div>
+          <div class="rest-desc">以泰式傳統甜點為主，涵蓋各式椰奶糕、芋頭糕、班蘭甜品等古早味點心，是逛 Siam 商圈時補充甜點的好選擇。</div>
+        </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot shopping"></div>
+        <div class="tl-time">15:00</div>
+        <div class="tl-title">🛍️ Siam Square One — 潮流本土品牌</div>
+        <div class="shop-card">
+          <div class="shop-name">Siam Square One</div>
+          <div class="shop-desc">就在 BTS Siam 站旁的戶外購物廣場，集合泰國本土潮流品牌、設計師小店、個性咖啡廳，逛起來輕鬆舒適。適合挖掘泰國在地品牌服飾、飾品、文創小物，也是年輕潮人聚集的地方。逛約 45 分鐘後走出來接著逛 Siam Square 露天巷弄！</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot shopping"></div>
+        <div class="tl-time">16:00</div>
+        <div class="tl-title">🚶 Siam Square 露天廣場（Soi 1–11）</div>
+        <div class="shop-card">
+          <div class="shop-name">Siam Square 步行巷弄</div>
+          <div class="shop-desc">緊鄰 Siam Square One 的戶外巷弄商圈，以 Soi 1 到 Soi 11 為主，整片區域行人為主、車流極少，非常適合漫步。充滿泰國獨立設計師小店、街頭小吃攤、個性飲料店，是曼谷年輕人最愛的聚集地。<strong>今天逛到 15:30 就出發</strong>，剩餘的 Soi 先走馬看花，晚上還有硬仗！</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">15:30 · 出發</div>
+        <div class="tl-title">🚇 搭 BTS 前往 Here Hai — Siam → Ekkamai（5 站）</div>
+        <div class="tl-desc">從 BTS Siam 搭 <strong>Sukhumvit Line（淺綠線）</strong> 往東，5 站抵達 <strong>BTS Ekkamai（E7）</strong>，車程約 12 分鐘。出站步行約 5 分鐘至 Here Hai，目標 <strong>16:00 一開門就進場</strong>——晚到蟹肉炒飯很容易賣完！</div>
+        <div class="tl-cost">💰 BTS 約 35 ฿（≈ NT$30）</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">16:00 · 晚餐</div>
+        <div class="tl-title">🦀 Here Hai — 米其林必比登蟹肉炒飯</div>
+        <div class="rest-card">
+          <div class="rest-name">Here Hai（ฮื้อไฮ้）</div>
+          <div class="rest-name-en">112/1 Ekkamai Rd · BTS Ekkamai 站步行約 5 分鐘 · Michelin Bib Gourmand</div>
+          <div class="rest-meta">
+            <span class="rest-tag">蟹肉炒飯</span>
+            <span class="rest-tag">米其林必比登</span>
+            <span class="rest-price">每人約 400–600 ฿（≈ NT$348–522）</span>
+          </div>
+          <div class="rest-desc">曼谷最難排到的炒飯名店，以鑊氣十足的蟹肉炒飯聞名，蟹肉份量豪邁、香氣逼人。傍晚班 <strong>17:30 打烊</strong>，鵝肉常提早售完。⚠️ <strong>不接受訂位、僅收現金</strong>。必點：蟹肉炒飯（Crab Fried Rice）、蟹肉蛋包飯。目標 17:00 左右吃完出發！</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">17:00 · 接駁</div>
+        <div class="tl-title">🚇 BTS Ekkamai → Siam 轉線 → Saphan Taksin（共 11 站）</div>
+        <div class="tl-desc">從 BTS Ekkamai 搭回 <strong>BTS Siam（5 站）</strong>，在 Siam 站換乘 <strong>Silom Line（深綠線）</strong> 往南，再搭 <strong>6 站</strong>到 <strong>BTS Saphan Taksin（S6）</strong>，全程約 28 分鐘。出站走 3–5 分鐘至 <strong>Sathorn Pier（中央碼頭）</strong>，搭<strong>免費接駁船</strong>約 15 分鐘直達 Asiatique 碼頭。</div>
+        <div class="tl-cost">💰 BTS 約 55 ฿（≈ NT$48）· 接駁船免費</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot shopping"></div>
+        <div class="tl-time">18:15 · 抵達</div>
+        <div class="tl-title">🎡 Asiatique the Riverfront — 河畔夜市</div>
+        <div class="shop-card">
+          <div class="shop-name">Asiatique the Riverfront（亞細亞夜市）</div>
+          <div class="shop-desc">曼谷昭披耶河畔最大夜市購物區，前身是百年倉庫碼頭，保留工業感建築。整體分為 4 個 Zone：<strong>倉庫區 Warehouses 1–8</strong>（文創、服飾、紀念品）、<strong>Heliconia Walk</strong>（餐廳與酒吧）、<strong>River Walk</strong>（河岸景觀步道）、以及<strong>摩天輪 Asiatique Sky</strong>（可搭夜景）。場域大但動線清楚、設施完善，一個人逛完全不無聊。</div>
+        </div>
+        <div class="tl-cost">💰 入場免費 · 摩天輪票 200–300 ฿（≈ NT$174–261，可選）</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">19:00 · 甜點 & 飲料</div>
+        <div class="tl-title">🥤 Asiatique 內吃吃喝喝（飯後補充）</div>
+        <div class="rest-card">
+          <div class="rest-name">Warehouse 區街頭小吃 / 河畔 Bar</div>
+          <div class="rest-name-en">Asiatique · 因為 Here Hai 已吃飽，這裡輕鬆吃喝就好</div>
+          <div class="rest-meta">
+            <span class="rest-tag">甜點 / 飲料</span>
+            <span class="rest-tag">河岸 Bar</span>
+            <span class="rest-price">每人約 150–300 ฿（≈ NT$130–261）</span>
+          </div>
+          <div class="rest-desc">Here Hai 已吃很飽，Asiatique 這邊輕鬆補充就好。幾個選擇：① <strong>椰奶冰淇淋</strong>（Warehouse 區攤販，~60 ฿）：裝在椰子殼裡超好拍；② <strong>Heliconia Walk 河畔 Bar</strong>：坐在昭披耶河岸喝一杯啤酒或雞尾酒，邊看夜景邊放空；③ <strong>泰式烤魚餅（Tod Mun Pla）</strong>：逛到哪吃到哪，~50 ฿ 一份。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">21:00–21:30 · 返程</div>
+        <div class="tl-title">⛵ 接駁船回 Saphan Taksin → 搭 BTS 回飯店</div>
+        <div class="tl-desc">搭 Asiatique 免費接駁船回到 Sathorn Pier，走回 BTS Saphan Taksin 站，搭 <strong>Silom Line 往北轉 Sukhumvit Line</strong>，在 <strong>BTS Asok 或 BTS Phrom Phong</strong> 下車，步行回 TRIBE Living（Sukhumvit 39），全程約 30–35 分鐘。今晚成功一個人殺出一片天地！</div>
+        <div class="tl-cost">💰 BTS 約 45 ฿（≈ NT$39）· 接駁船免費</div>
+      </div>
+    </div>
+
+    <div class="map-section">
+      <div class="map-title">📍 今日路線示意（Siam 購物帶）</div>
+      <div class="map-container">
+        <svg viewBox="0 0 480 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+          <rect width="480" height="200" fill="#E8E0D0"/>
+          <!-- 白天路線 -->
+          <polyline points="50,80 150,80 240,80 330,80" fill="none" stroke="#C8963E" stroke-width="2" stroke-dasharray="6,4" opacity="0.7"/>
+          <!-- 晚間路線 BTS Siam → Saphan Taksin → 接駁船 → Asiatique -->
+          <polyline points="330,80 330,130 420,130" fill="none" stroke="#2A6B6B" stroke-width="2" stroke-dasharray="4,3" opacity="0.8"/>
+          <!-- 白天地點 -->
+          <circle cx="50" cy="80" r="9" fill="#2A6B6B"/><text x="50" y="62" text-anchor="middle" font-size="8" fill="#5C3D2E" font-family="sans-serif">MBK</text>
+          <circle cx="150" cy="80" r="10" fill="#2A6B6B"/><text x="150" y="62" text-anchor="middle" font-size="8" fill="#5C3D2E" font-family="sans-serif">Siam</text><text x="150" y="72" text-anchor="middle" font-size="8" fill="#5C3D2E" font-family="sans-serif">Paragon</text>
+          <circle cx="240" cy="80" r="9" fill="#2A6B6B"/><text x="240" y="62" text-anchor="middle" font-size="8" fill="#5C3D2E" font-family="sans-serif">Central</text><text x="240" y="72" text-anchor="middle" font-size="8" fill="#5C3D2E" font-family="sans-serif">World</text>
+          <circle cx="330" cy="80" r="9" fill="#2A6B6B"/><text x="330" y="62" text-anchor="middle" font-size="8" fill="#5C3D2E" font-family="sans-serif">Siam Sq</text>
+          <!-- 晚間地點 -->
+          <circle cx="330" cy="130" r="8" fill="#8B1A1A"/><text x="330" y="150" text-anchor="middle" font-size="8" fill="#5C3D2E" font-family="sans-serif">Saphan</text><text x="330" y="160" text-anchor="middle" font-size="8" fill="#5C3D2E" font-family="sans-serif">Taksin</text>
+          <circle cx="420" cy="130" r="11" fill="#C8963E"/><text x="420" y="112" text-anchor="middle" font-size="8" fill="#5C3D2E" font-family="sans-serif">Asiatique</text><text x="420" y="150" text-anchor="middle" font-size="7" fill="#8B7355" font-family="sans-serif">⛵ 免費接駁</text>
+          <!-- 圖例 -->
+          <text x="130" y="188" text-anchor="middle" font-size="7" fill="#8B7355" font-family="sans-serif">── BTS 白天路線</text>
+          <text x="330" y="188" text-anchor="middle" font-size="7" fill="#2A6B6B" font-family="sans-serif">- - 晚間 Silom Line + 接駁船</text>
+        </svg>
+      </div>
+      <a href="https://www.google.com/maps/dir/TRIBE+Living+Bangkok+Sukhumvit+39/Siam+Paragon+Bangkok/Erawan+Shrine+Bangkok/CentralWorld+Bangkok/MBK+Center+Bangkok/Siam+Square+One+Bangkok/BTS+Saphan+Taksin+Bangkok/Asiatique+the+Riverfront+Bangkok" target="_blank" rel="noopener" class="map-btn">📍 在 Google Maps 開啟 · Day 4 路線（含 Asiatique）</a>
+    </div>
+
+    <div class="cost-box">
+      <div class="cost-title">💰 Day 4 預估花費（每人）</div>
+      <div class="cost-row"><span>BTS 白天交通</span><div class="cost-amount"><span class="cost-thb">~80 ฿</span><span class="cost-twd">≈ NT$70</span></div></div>
+      <div class="cost-row"><span>四面佛花環 & 線香</span><div class="cost-amount"><span class="cost-thb">~30 ฿</span><span class="cost-twd">≈ NT$26</span></div></div>
+      <div class="cost-row"><span>午餐 Kub Kao Kub Pla</span><div class="cost-amount"><span class="cost-thb">~400 ฿</span><span class="cost-twd">≈ NT$348</span></div></div>
+      <div class="cost-row"><span>晚餐 Here Hai 蟹肉炒飯</span><div class="cost-amount"><span class="cost-thb">~500 ฿</span><span class="cost-twd">≈ NT$435</span></div></div>
+      <div class="cost-row"><span>BTS 晚間（Siam→Ekkamai + Ekkamai→Saphan Taksin 來回）</span><div class="cost-amount"><span class="cost-thb">~180 ฿</span><span class="cost-twd">≈ NT$157</span></div></div>
+      <div class="cost-row"><span>Asiatique 接駁船（來回）</span><div class="cost-amount"><span class="cost-thb">免費</span><span class="cost-twd">—</span></div></div>
+      <div class="cost-row"><span>Asiatique 甜點 & 飲料</span><div class="cost-amount"><span class="cost-thb">~200 ฿</span><span class="cost-twd">≈ NT$174</span></div></div>
+      <div class="cost-row"><span>Asiatique 摩天輪（可選）</span><div class="cost-amount"><span class="cost-thb">200–300 ฿</span><span class="cost-twd">≈ NT$174–261</span></div></div>
+      <div class="cost-row"><span>購物（服飾 / 伴手禮）</span><div class="cost-amount"><span class="cost-thb">~1,000–2,000 ฿</span><span class="cost-twd">≈ NT$870–1,740</span></div></div>
+      <div class="cost-total"><span>合計（不含購物）</span><div class="cost-amount"><span class="cost-thb">~ 1,100 ฿</span><span class="cost-twd" style="color:rgba(240,208,128,0.8)">≈ NT$ 957</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DAY 5 ══════════ -->
+<div id="day5" class="page">
+  <div class="day-page">
+    <div class="day-header">
+      <div class="day-badge">DAY 5 · 2026年6月26日 週五</div>
+      <div class="day-title">自由購物 × 夜間好去處</div>
+      <div class="day-subtitle">最後完整活動日 · After You Terminal 21 → EmQuartier 採買 · 朱拉隆功夜市收尾</div>
+      <div class="weather-row">
+        <span class="weather-pill">☁️ 多雲偶晴</span>
+        <span class="weather-pill">🌧 雷陣雨可能</span>
+        <span class="weather-pill">🌙 夜晚較清爽</span>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">🎒</div>
+      <div class="tip-text"><strong>明日返程提醒：</strong>今晚建議把要帶回台灣的東西打包好，把泰銖換成台幣/剩餘用完。明早直接前往機場或先去 Or Tor Kor 市場買水果（但要注意液體限制）。</div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">09:30 · 早午餐</div>
+        <div class="tl-title">🍯 After You Dessert Café — Terminal 21 分店</div>
+        <div class="rest-card">
+          <div class="rest-name">After You Dessert Café</div>
+          <div class="rest-name-en">Terminal 21 Asok · BTS Asok 站直連 · 搭 BTS 一站（Phrom Phong → Asok）</div>
+          <div class="rest-meta">
+            <span class="rest-tag">必排名店</span>
+            <span class="rest-tag">刨冰甜品</span>
+            <span class="rest-tag">Terminal 21 有店</span>
+            <span class="rest-price">每人約 250–350 ฿（≈ NT$217–305）</span>
+          </div>
+          <div class="rest-desc">曼谷最著名的甜品咖啡廳，招牌「Shibuya Honey Toast」厚片吐司和各種蜜糖刨冰超人氣！Terminal 21 分店位於 BTS Asok 直連的商場內，空間大、不怕下雨。從飯店搭 BTS 只需一站（Phrom Phong → Asok），吃完甜點再搭一站回 Phrom Phong 接著逛 EmQuartier，動線完全無縫！<br><br>💡 <strong>必點：</strong>Shibuya Honey Toast、草莓芒果刨冰；建議 09:30 早點到，避開午後人潮。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot shopping"></div>
+        <div class="tl-time">11:00</div>
+        <div class="tl-title">🛒 EmQuartier + Emporium — 最後採買</div>
+        <div class="shop-card">
+          <div class="shop-name">EmQuartier + Emporium（EM District）</div>
+          <div class="shop-desc">BTS Phrom Phong 站直連，兩棟商場以空橋相連。EmQuartier 最有特色的是樓頂空中花園「Helix」，有許多網美餐廳。Emporium 則偏高端，適合採購美妝、品牌配件。<br>
+          <br>伴手禮最後採購地點：Boots 藥妝店（面膜、護膚品）、Villa Market 超市（泰國零食）。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">13:30 · 午餐</div>
+        <div class="tl-title">🍤 Savoey Seafood — 海鮮大餐</div>
+        <div class="rest-card">
+          <div class="rest-name">Savoey Seafood · Sukhumvit 26 分店</div>
+          <div class="rest-name-en">เซเวอรี่ · BTS Phrom Phong 站步行 5 分鐘</div>
+          <div class="rest-meta">
+            <span class="rest-tag">泰式海鮮</span>
+            <span class="rest-tag">50年老字號</span>
+            <span class="rest-tag">米其林推薦</span>
+            <span class="rest-price">每人約 400–600 ฿（≈ NT$348–522）</span>
+          </div>
+          <div class="rest-desc">老字號泰式海鮮餐廳，超過 50 年歷史，是米其林推薦店。必點：咖哩炒螃蟹、蒸魚、椒鹽炸蝦。4 人點 4-5 道菜分著吃，痛快的海鮮大餐！<br><br>
+          💡 <strong>提前線上訂位更便宜：</strong>可透過 <strong>Klook</strong>（任何分店通用優惠券）或 <strong>Hungry Hub</strong> 預約，有折扣且免等位。建議出發前 1-2 週先訂好！</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot shopping"></div>
+        <div class="tl-time">15:30</div>
+        <div class="tl-title">🧋 下午茶 & 最後採購</div>
+        <div class="tl-desc">在 Phrom Phong 或 Thonglor 一帶找間網美咖啡廳坐下來喝杯飲料，整理採購清單確認有沒有遺漏的伴手禮。也可以順道補貨便利商店零食（泰國蝦餅、Tom Yum Pringles 等必敗）。約 17:30 搭 MRT 前往朱拉隆功。</div>
+        <div class="tl-cost">💰 咖啡飲料約 80–150 ฿／人（≈ NT$70–130）</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">18:00 · 最終晚餐</div>
+        <div class="tl-title">🎓 朱拉隆功大學夜市（Chulalongkorn Night Market）</div>
+        <div class="rest-card">
+          <div class="rest-name">จุฬาฯ ไนท์มาร์เก็ต · Chulalongkorn Night Market</div>
+          <div class="rest-name-en">MRT Sam Yan 站步行 5 分鐘 · 週四–週日營業</div>
+          <div class="rest-meta">
+            <span class="rest-tag">學生在地氛圍</span>
+            <span class="rest-tag">種類多元</span>
+            <span class="rest-tag">週五有開 ✅</span>
+            <span class="rest-price">晚餐 + 小吃約 150–300 ฿（≈ NT$130–261）</span>
+          </div>
+          <div class="rest-desc">在朱拉隆功大學校園裡舉辦的夜市，充滿學生氣息，在地人居多、觀光客少，是最真實的曼谷夜間生活。食物選擇豐富多元——泰式小炒、烤肉串、甜點、飲料應有盡有，價格比觀光夜市實惠不少。最後一個完整夜晚，在這裡慢慢吃、慢慢逛，是完美的曼谷收尾！</div>
+          <div class="rest-desc" style="margin-top:10px;padding-top:10px;border-top:1px dashed #e8d5b7"><strong>📌 附近必訪名店：</strong>
+            <ul style="margin:6px 0 0 0;padding-left:18px;line-height:1.9">
+              <li><strong>Jeh O Chula</strong>（เจ๊โอ้ จุฬา）🍜 深夜媽媽麵代表 — 米其林必比登推薦，招牌是「巨型 Tom Yum Mama 麵」，蝦、魷魚、炸豬皮、豬肉丸全放進鐵盆裡，湯頭辛辣過癮。<strong>11PM 後才開始賣招牌麵</strong>，排隊是常態，建議先抽號碼牌再去附近逛，等到叫號再回來。營業時間 16:30–01:00</li>
+              <li><strong>Nueng Nom Nua</strong>（หนึ่ง นม นัว）🍞 經典泰奶＋麵包 — 來自普吉島的人氣麵包店，招牌是手工日式生吐司（Shokupan），外酥內綿，沾上斑斕卡士達、泰奶或抹茶醬超療癒。「Lava Toast」也必點，吐司方塊上放冰淇淋再淋醬，是深夜甜食首選。每日 16:00–01:00</li>
+              <li><strong>Jae Wan</strong>（แจ้วาน）🧊 連 Lisa 都愛的甜品攤 — BLACKPINK Lisa 親自造訪並點名推薦的傳統泰式甜品店！招牌「火山仙草鮮奶」（加美祿粉）和「湯圓鮮奶配紅石榴」口感清爽，是天熱消暑神器，價格學生友善，人氣一直居高不下</li>
+              <li><strong>Som Som Seafood</strong>（ส้มส้ม ซีฟู้ด）🦀 松松海鮮 — Banthat Thong 一帶的人氣海鮮小館，Tripadvisor 滿分 5 星！招牌是「黃咖哩螃蟹」，蟹肉鮮甜、醬汁濃郁帶微辣，必點還有咖哩炒蟹肉炒飯、清湯鮮蝦。份量偏小但價格親民，可多點幾道嚐鮮。僅收現金、尖峰時段需等位，建議 17:00 或 20:00 後前往較順。對面另有冷氣分店可選</li>
+              <li><strong>Heng HoiTod Chawlae</strong>（เฮงหอยทอดชาวเล）— 招牌海鮮煎蚵仔煎，酥脆好吃，是朱拉一帶的老字號</li>
+              <li><strong>HAAB</strong>（ขนมไข่เตาถ่าน）🍡 炭火奶油雞蛋糕 — 發源自泰國宋卡的古法炭烤雞蛋糕，外皮酥脆、內裡綿軟，中心夾奶油，一口咬下奶香四溢！S（10顆）70฿ / M（15顆）90฿ / L（20顆）100฿，還有松露、泰奶、斑斕卡士達等沾醬可選。外帶店無座位，尖峰時段（晚上 7–9 點）排隊約 15–30 分鐘，但因為現烤速度快、隊伍移動頗順。營業時間 15:00–00:00</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-desc" style="margin-top:8px">吃飽後繼續在夜市內閒逛，有時也有手作小物和服飾攤位。約 21:00 叫 <strong>Grab 直達 TRIBE Living</strong>（約 80–100 ฿，最方便），或搭 MRT 至 Asok → 轉 BTS → Phrom Phong → 步行回飯店。<strong>明天 12:00 前退房</strong>，記得回去整理行李！</div>
+      </div>
+    </div>
+
+    <div class="map-section">
+      <div class="map-title">📍 今日路線示意</div>
+      <div class="map-container">
+        <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+          <rect width="560" height="200" fill="#E8E0D0"/>
+          <polyline points="80,90 180,90 280,90 360,110 460,130" fill="none" stroke="#C8963E" stroke-width="2" stroke-dasharray="6,4" opacity="0.7"/>
+          <circle cx="80" cy="90" r="9" fill="#8B1A1A"/><text x="80" y="72" text-anchor="middle" font-size="9" fill="#5C3D2E" font-family="sans-serif">After You</text>
+          <text x="80" y="108" text-anchor="middle" font-size="8" fill="#8B1A1A" font-family="sans-serif">Terminal 21</text>
+          <circle cx="180" cy="90" r="10" fill="#2A6B6B"/><text x="180" y="72" text-anchor="middle" font-size="9" fill="#5C3D2E" font-family="sans-serif">EmQuartier</text>
+          <text x="128" y="82" text-anchor="middle" font-size="8" fill="#8B7355" font-family="sans-serif">←BTS 一站</text>
+          <circle cx="280" cy="90" r="10" fill="#8B1A1A"/><text x="280" y="72" text-anchor="middle" font-size="9" fill="#5C3D2E" font-family="sans-serif">Savoey 海鮮</text>
+          <circle cx="360" cy="110" r="9" fill="#8B1A1A"/><text x="360" y="128" text-anchor="middle" font-size="9" fill="#5C3D2E" font-family="sans-serif">下午茶</text>
+          <circle cx="460" cy="130" r="11" fill="#8B1A1A"/><text x="460" y="112" text-anchor="middle" font-size="9" fill="#5C3D2E" font-family="sans-serif">朱拉隆功夜市</text>
+          <text x="460" y="148" text-anchor="middle" font-size="9" fill="#8B1A1A" font-family="sans-serif">🎓 晚餐</text>
+          <text x="280" y="185" text-anchor="middle" font-size="8" fill="#8B7355" font-family="sans-serif">BTS Sukhumvit Line + MRT Blue Line</text>
+        </svg>
+      </div>
+      <a href="https://www.google.com/maps/dir/TRIBE+Living+Bangkok+Sukhumvit+39/Terminal+21+Bangkok/EmQuartier+Bangkok/Savoey+Seafood+Sukhumvit+26+Bangkok/Chulalongkorn+Night+Market+Bangkok" target="_blank" rel="noopener" class="map-btn">📍 在 Google Maps 開啟 · Day 5 路線</a>
+    </div>
+
+    <div class="cost-box">
+      <div class="cost-title">💰 Day 5 預估花費（每人）</div>
+      <div class="cost-row"><span>BTS 交通</span><div class="cost-amount"><span class="cost-thb">~100 ฿</span><span class="cost-twd">≈ NT$87</span></div></div>
+      <div class="cost-row"><span>After You 早午餐</span><div class="cost-amount"><span class="cost-thb">~300 ฿</span><span class="cost-twd">≈ NT$261</span></div></div>
+      <div class="cost-row"><span>午餐 Savoey 海鮮</span><div class="cost-amount"><span class="cost-thb">~500 ฿</span><span class="cost-twd">≈ NT$435</span></div></div>
+      <div class="cost-row"><span>下午茶咖啡</span><div class="cost-amount"><span class="cost-thb">~120 ฿</span><span class="cost-twd">≈ NT$104</span></div></div>
+      <div class="cost-row"><span>晚餐 + 夜市小吃</span><div class="cost-amount"><span class="cost-thb">~350 ฿</span><span class="cost-twd">≈ NT$305</span></div></div>
+      <div class="cost-row"><span>採購 / 伴手禮</span><div class="cost-amount"><span class="cost-thb">~500–1,500 ฿</span><span class="cost-twd">≈ NT$435–1,305</span></div></div>
+      <div class="cost-total"><span>合計（不含購物）</span><div class="cost-amount"><span class="cost-thb">~ 1,370 ฿</span><span class="cost-twd" style="color:rgba(240,208,128,0.8)">≈ NT$ 1,192</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DAY 6 ══════════ -->
+<div id="day6" class="page">
+  <div class="day-page">
+    <div class="day-header">
+      <div class="day-badge">DAY 6 · 2026年6月27日 週六 · 半天</div>
+      <div class="day-title">最後早晨 · 返回台北</div>
+      <div class="day-subtitle">Or Tor Kor 早市 → Suvarnabhumi 機場 → 12:40 起飛</div>
+      <div class="weather-row">
+        <span class="weather-pill">🌤 早晨清爽</span>
+        <span class="weather-pill">✈️ 12:40 起飛</span>
+        <span class="weather-pill">⏰ 建議 09:30 前到機場</span>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">⏱️</div>
+      <div class="tip-text"><strong>返程時間規劃：</strong>航班 12:40 起飛，建議 <strong>09:30</strong> 前抵達 Suvarnabhumi。從 TRIBE Living 搭 BTS Phrom Phong → Phaya Thai → ARL 約 35–40 分鐘；或叫 Grab（約 300–450 ฿，視路況 45–60 分鐘）。<strong>09:00 前離開飯店</strong>較安全。</div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">07:00</div>
+        <div class="tl-title">🌅 TRIBE Living 早餐 & 打包退房</div>
+        <div class="tl-desc">今天 <strong>12:00 前退房</strong>，先在 TRIBE Table 或 Grab & Go 吃早餐，確認行李打包完畢。想去 Or Tor Kor 的話（07:30 出發）：從飯店叫 Grab 直達最方便（約 150–200 ฿，20 分鐘）；或搭 BTS Phrom Phong → Mo Chit 站（5 站）再步行 10 分鐘至市場。逛完約 09:00 回飯店，剛好完成退房手續。</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-time">07:30（可選）</div>
+        <div class="tl-title">🥭 Or Tor Kor Market — 最後水果早餐</div>
+        <div class="rest-card">
+          <div class="rest-name">Or Tor Kor Market 早市</div>
+          <div class="rest-name-en">週六 06:00 開市 · MRT Kamphaeng Phet</div>
+          <div class="rest-meta">
+            <span class="rest-tag">週六開市</span>
+            <span class="rest-tag">熱帶水果</span>
+            <span class="rest-price">水果早餐約 150–200 ฿（≈ NT$130–174）</span>
+          </div>
+          <div class="rest-desc">最後機會品嘗新鮮芒果、山竹、榴槤。注意：新鮮水果不可帶上飛機（過關時會被沒收），可以在市場吃完，或買密封包裝的乾燥果乾、果凍帶回。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">08:30</div>
+        <div class="tl-title">🏨 TRIBE Living 退房</div>
+        <div class="tl-desc">辦理退房（Check-out 12:00 前）。確認行李無遺漏，向 Front Desk 歸還房卡。提醒：退稅收據記得帶齊，機場有 VAT Refund 辦理櫃台。退房後直接叫 Grab 出發前往機場。</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">09:00</div>
+        <div class="tl-title">✈️ 前往 Suvarnabhumi 機場</div>
+        <div class="tl-desc"><strong>最推薦：Airport Rail Link</strong><br>
+        搭 BTS 至 Phaya Thai 站 → 轉 Airport Rail Link → Suvarnabhumi（約 30 分鐘，45 泰銖）<br><br>
+        <strong>或：Grab 計程車</strong><br>
+        直接從飯店叫車，費用約 300-500 泰銖，視路況約 45-60 分鐘。<br><br>
+        建議提前 1 小時多出發以防堵車。</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">09:30 — 機場辦理</div>
+        <div class="tl-title">🛬 機場報到 Check-in</div>
+        <div class="tl-desc">Thai Airways 通常使用 D 航廈。辦理登機手續、托運行李後，可至 VAT Refund 辦理退稅（退回行李之前先去辦），再通過安檢進免稅區。免稅區可繼續買香水、零食、紀念品。</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">12:40</div>
+        <div class="tl-title">✈️ 起飛！飛往台北桃園</div>
+        <div class="tl-desc">TG636 · 12:40 起飛 → 17:20 抵達台北桃園<br>飛行時間約 3.5 小時<br><br>🙏 感謝美麗的曼谷，下次再見！</div>
+      </div>
+    </div>
+
+    <div class="map-section">
+      <div class="map-title">📍 Day 6 路線</div>
+      <a href="https://www.google.com/maps/dir/TRIBE+Living+Bangkok+Sukhumvit+39/Or+Tor+Kor+Market+Bangkok/Suvarnabhumi+Airport" target="_blank" rel="noopener" class="map-btn">📍 在 Google Maps 開啟 · Day 6 路線</a>
+    </div>
+
+    <div class="cost-box">
+      <div class="cost-title">💰 Day 6 預估花費（每人）</div>
+      <div class="cost-row"><span>早餐 / Or Tor Kor</span><div class="cost-amount"><span class="cost-thb">~150 ฿</span><span class="cost-twd">≈ NT$130</span></div></div>
+      <div class="cost-row"><span>前往機場（ARL）</span><div class="cost-amount"><span class="cost-thb">~45 ฿</span><span class="cost-twd">≈ NT$39</span></div></div>
+      <div class="cost-row"><span>機場免稅購物</span><div class="cost-amount"><span class="cost-thb">自由</span><span class="cost-twd">—</span></div></div>
+      <div class="cost-total"><span>合計</span><div class="cost-amount"><span class="cost-thb">~ 200 ฿</span><span class="cost-twd" style="color:rgba(240,208,128,0.8)">≈ NT$ 175</span></div></div>
+    </div>
+
+    <!-- 總費用概覽 -->
+    <div style="background:linear-gradient(135deg,#1A1209,#3D1C08);border-radius:16px;padding:28px;margin-top:32px;color:var(--cream)">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--light-gold);margin-bottom:16px;text-align:center">✦ 5 夜 4 人總費用概估 ✦</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px">
+        <div style="background:rgba(255,255,255,0.05);padding:12px;border-radius:8px">
+          <div style="color:var(--muted);font-size:11px;letter-spacing:1px">機票（來回）</div>
+          <div style="color:var(--light-gold);font-size:18px;font-family:'Cormorant Garamond',serif">NT$ 11,363 /人</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);padding:12px;border-radius:8px">
+          <div style="color:var(--muted);font-size:11px;letter-spacing:1px">住宿（TRIBE Living · 5晚 · 2間）</div>
+          <div style="color:var(--light-gold);font-size:18px;font-family:'Cormorant Garamond',serif">NT$ 3,768 /人</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);padding:12px;border-radius:8px">
+          <div style="color:var(--muted);font-size:11px;letter-spacing:1px">每日生活費（5天）</div>
+          <div style="color:var(--light-gold);font-size:18px;font-family:'Cormorant Garamond',serif">約 NT$ 3,500-5,000 /人</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);padding:12px;border-radius:8px">
+          <div style="color:var(--muted);font-size:11px;letter-spacing:1px">購物預算</div>
+          <div style="color:var(--light-gold);font-size:18px;font-family:'Cormorant Garamond',serif">視個人需求</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:20px;padding-top:16px;border-top:1px solid rgba(200,150,62,0.3)">
+        <div style="color:var(--muted);font-size:11px;letter-spacing:2px">每人旅費總估計（含機票、不含購物）</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold);margin-top:4px">約 NT$ 19,000 — 23,000</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ HOTEL ══════════ -->
+<div id="hotel" class="page">
+  <div class="hotel-page">
+    <div class="day-header">
+      <div class="day-badge">✅ 已確定住宿</div>
+      <div class="day-title">TRIBE Living Bangkok Sukhumvit 39</div>
+      <div class="day-subtitle">Accor 旗下 · Sukhumvit Soi 39 · 2026/6/22–6/27（5 晚）</div>
+    </div>
+
+    <!-- 已訂確認橫幅 -->
+    <div style="background:linear-gradient(135deg,#1A4A1A,#2A6B2A);border-radius:12px;padding:16px 20px;margin-bottom:24px;display:flex;align-items:center;gap:14px">
+      <div style="font-size:28px">🏨</div>
+      <div>
+        <div style="font-size:13px;font-weight:500;color:#90EE90;letter-spacing:1px">住宿已確認</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.8);margin-top:3px">2 間雙人房 · 5 晚 · Check-in 6/22（週一）· Check-out 6/27（週六）</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.55);margin-top:2px">via Booking.com</div>
+      </div>
+    </div>
+
+    <!-- 主要飯店卡片 -->
+    <div class="hotel-card" style="border:2px solid rgba(200,150,62,0.4)">
+      <div class="hotel-rank">⭐ 本次住宿</div>
+      <div class="hotel-name">TRIBE Living Bangkok Sukhumvit 39</div>
+      <div class="hotel-area">📍 122 Soi Sukhumvit 39, Watthana · BTS Phrom Phong 站步行約 12–15 分鐘</div>
+      <div class="hotel-features">
+        <span class="hotel-feat">Accor 旗下品牌</span>
+        <span class="hotel-feat">戶外泳池</span>
+        <span class="hotel-feat">健身房</span>
+        <span class="hotel-feat">Onsen + 桑拿</span>
+        <span class="hotel-feat">餐廳 TRIBE Table</span>
+        <span class="hotel-feat">免費 WiFi</span>
+        <span class="hotel-feat">免費停車</span>
+      </div>
+      <div class="hotel-price">💰 約 ฿1,732 /晚（每房）· NT$ 1,507/晚 · 每人約 NT$ 754/晚</div>
+      <div class="hotel-why">Accor TRIBE 品牌主打現代設計感與高 CP 值，房間約 28 sqm，配備舒適大床、強力冷氣、深浸泡浴缸。泳池 Instagrammable，緊鄰 TRIBE Table 全日制餐廳，充滿加州陽光氛圍。距 EmQuartier / Emporium 購物商城步行約 10 分鐘，Day 4 逛街超方便！</div>
+    </div>
+
+    <!-- 費用摘要 -->
+    <div class="cost-box" style="margin-top:0;margin-bottom:24px">
+      <div class="cost-title">住宿費用總覽</div>
+      <div class="cost-row">
+        <span>房型</span>
+        <span class="cost-amount"><span class="cost-thb">TRIBE Extra（雙人房）× 2 間</span></span>
+      </div>
+      <div class="cost-row">
+        <span>入住天數</span>
+        <span class="cost-amount"><span class="cost-thb">5 晚（6/22–6/27）</span></span>
+      </div>
+      <div class="cost-row">
+        <span>每房每晚</span>
+        <span class="cost-amount"><span class="cost-thb">฿1,732</span><span class="cost-twd">≈ NT$ 1,507</span></span>
+      </div>
+      <div class="cost-row" style="border-bottom:none;padding-top:8px;font-weight:500">
+        <span style="color:var(--light-gold)">總費用（2 房 5 晚）</span>
+        <span class="cost-amount"><span class="cost-thb" style="color:var(--light-gold)">฿17,325</span><span class="cost-twd">≈ NT$ 15,073</span></span>
+      </div>
+    </div>
+
+    <!-- 飯店設施 -->
+    <div style="margin-bottom:24px">
+      <div style="font-size:12px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px">飯店設施亮點</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+        <div class="shop-card">
+          <div class="shop-name">🏊 戶外泳池</div>
+          <div class="shop-desc">與 TRIBE Table 餐廳相鄰，附日光床與休閒座位區，高顏值打卡點，適合在行程間隙游泳放鬆。</div>
+        </div>
+        <div class="shop-card">
+          <div class="shop-name">🍽️ TRIBE Table 餐廳</div>
+          <div class="shop-desc">加州主題全日制餐廳，採光極佳。早餐在此享用（需另付費），份量適中但物超所值。</div>
+        </div>
+        <div class="shop-card">
+          <div class="shop-name">♨️ Onsen + 桑拿（6F）</div>
+          <div class="shop-desc">飯店內設有溫泉浴池與桑拿房，逛街一整天後最佳放鬆選擇，比外出按摩更省時！</div>
+        </div>
+        <div class="shop-card">
+          <div class="shop-name">💪 健身房</div>
+          <div class="shop-desc">設備完善，含深蹲架、多組啞鈴、跑步機等有氧器材，旁邊附設 Spa（外租，價格合理）。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 交通提示 -->
+    <div class="tip-box">
+      <div class="tip-icon">🚌</div>
+      <div class="tip-text">
+        <strong>飯店接駁車：</strong>每小時一班，8:00 AM–8:00 PM，免費接送至 EmQuartier（直連 BTS Phrom Phong 站）。<br>
+        <strong>步行至 BTS：</strong>約 12–15 分鐘，部分路段為土路，下雨時建議搭接駁車或叫 Grab。<br>
+        <strong>前往 Siam：</strong>Grab 約 ฿80–120，或搭接駁至 Phrom Phong 再轉 BTS（約 3 站）。
+      </div>
+    </div>
+
+    <!-- 房間小提醒 -->
+    <div class="tip-box" style="margin-top:14px">
+      <div class="tip-icon">💡</div>
+      <div class="tip-text">
+        <strong>房間小提醒：</strong>
+        床鋪非常舒適，冷氣效果極佳。浴室有深浸泡浴缸（兼淋浴區），進出需跨越浴缸邊緣。
+        插座集中在床頭與廚房區，建議自備延長線。
+        備品為澳洲 KEVIN.MURPHY 品牌，品質不錯，不過備品一次性耗材不會每日補充。
+      </div>
+    </div>
+
+    <!-- Google Maps 連結 -->
+    <div class="map-section" style="margin-top:24px">
+      <div class="map-title">📍 飯店位置</div>
+      <a href="https://maps.google.com/?q=TRIBE+Living+Bangkok+Sukhumvit+39,+122+Soi+Sukhumvit+39,+Bangkok" target="_blank" class="map-btn">🗺️ 在 Google Maps 查看飯店位置</a>
+      <a href="https://all.accor.com/hotel/C0G7/index.en.shtml" target="_blank" class="map-btn" style="margin-left:8px">🏨 Accor 官網</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TIPS ══════════ -->
+<div id="tips" class="page">
+  <div class="tips-page">
+    <div class="day-header">
+      <div class="day-badge">實用資訊</div>
+      <div class="day-title">出發前必知</div>
+      <div class="day-subtitle">交通 · 換錢 · 安全 · 禮儀 · 緊急聯絡</div>
+    </div>
+
+    <!-- 長公主國喪緊急提示 -->
+    <div style="background:linear-gradient(135deg,#1A0A0A,#3A1010);border:1px solid rgba(220,100,100,0.4);border-radius:14px;padding:20px 24px;margin-bottom:16px">
+      <div style="display:flex;align-items:flex-start;gap:14px">
+        <div style="font-size:28px;flex-shrink:0">🖤</div>
+        <div style="flex:1">
+          <div style="color:#FFB0B0;font-size:13px;font-weight:500;letter-spacing:1px;margin-bottom:6px">🚨 行程期間正值國喪！帕差拉吉蒂雅帕長公主殿下辭世（2026/6/11）</div>
+          <div style="color:rgba(255,220,220,0.85);font-size:12px;line-height:1.8;margin-bottom:10px">
+            泰國政府宣布 <strong style="color:#FFD0D0">15 天國喪期：6/12（三）至 6/26（五）</strong>，你們的行程（6/22–6/27）幾乎完全在國喪期內。
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+            <div style="background:rgba(0,180,0,0.15);border:1px solid rgba(0,200,0,0.3);border-radius:8px;padding:10px 12px;font-size:11px;color:rgba(255,255,255,0.85);line-height:1.7">
+              <div style="color:#90EE90;font-weight:500;margin-bottom:4px">✅ 照常進行</div>
+              商場、夜市、餐廳、酒吧<br>
+              夜生活娛樂（有悼念環節）<br>
+              Jodd Fairs、ICONSIAM 等<br>
+              大皇宮 6/19 後已重新開放
+            </div>
+            <div style="background:rgba(220,0,0,0.15);border:1px solid rgba(220,0,0,0.3);border-radius:8px;padding:10px 12px;font-size:11px;color:rgba(255,255,255,0.85);line-height:1.7">
+              <div style="color:#FF9090;font-weight:500;margin-bottom:4px">❌ 禁止事項</div>
+              王室儀式現場拍照錄影<br>
+              社群媒體評論王室言論<br>
+              公開場合喧嘩飲酒慶祝<br>
+              穿著鮮豔（大紅亮黃等）
+            </div>
+          </div>
+          <div style="background:rgba(255,200,0,0.1);border:1px solid rgba(255,200,0,0.3);border-radius:8px;padding:10px 12px;font-size:11px;color:rgba(255,230,150,0.9);line-height:1.7">
+            <strong style="color:#FFD700">👗 服裝建議（整趟旅程）：</strong>建議以黑、白、灰、深藍為主。前往寺廟、政府機關、大王宮周邊時尤其注意。一般景區和商場穿著素雅即可，不需要全程著黑。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 詩麗吉王太后國喪（較舊，持續至 10 月） -->
+    <div style="background:rgba(30,30,50,0.6);border:1px solid rgba(150,150,200,0.2);border-radius:10px;padding:14px 18px;margin-bottom:28px;display:flex;gap:12px;align-items:flex-start">
+      <div style="font-size:18px;flex-shrink:0">ℹ️</div>
+      <div style="font-size:11px;color:rgba(200,200,220,0.75);line-height:1.7">
+        <strong style="color:rgba(200,200,255,0.9)">另：詩麗吉王太后國喪（2025/10–2026/10）</strong>仍持續。政府公務員全年著黑，旗幟等官方場所或有哀悼布置，對觀光無實質影響。
+      </div>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tips-card">
+        <div class="tips-card-icon">🚇</div>
+        <div class="tips-card-title">曼谷交通</div>
+        <div class="tips-card-body">
+          <ul>
+            <li><strong>BTS Skytrain</strong>：覆蓋 Sukhumvit / Silom / Siam，單程 17-59 泰銖，一日票 150 泰銖</li>
+            <li><strong>MRT Blue Line</strong>：連接 Or Tor Kor、Chatuchak、Jodd Fairs 等，支援 EMV 信用卡感應付款</li>
+            <li><strong>Airport Rail Link</strong>：機場 ↔ 市區 30 分鐘，45 泰銖，最快捷方案</li>
+            <li><strong>Grab App</strong>：最安全計程車叫車方式，費用透明，強烈推薦全程使用</li>
+            <li><strong>昭披耶河快船</strong>：橘旗 15 泰銖，欣賞河景 + 到達舊城區最佳方式</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tips-card">
+        <div class="tips-card-icon">💰</div>
+        <div class="tips-card-title">換錢 & 支付</div>
+        <div class="tips-card-body">
+          <ul>
+            <li><strong>最佳換錢地點</strong>：Superrich Thailand（橘色或綠色）匯率最佳，在 Siam 和 Asok 附近都有</li>
+            <li><strong>不推薦</strong>：機場換錢（匯率差），飯店換錢（更差）</li>
+            <li><strong>信用卡</strong>：大型商場和餐廳可刷 VISA / Mastercard，但街邊攤只收現金</li>
+            <li><strong>建議兌換量</strong>：每人約 6,000-8,000 泰銖在手（≈ NT$ 5,200-7,000）</li>
+            <li><strong>ATM</strong>：7-Eleven 等地有 ATM，但手續費約 200 泰銖/次</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tips-card">
+        <div class="tips-card-icon">📱</div>
+        <div class="tips-card-title">必備 App</div>
+        <div class="tips-card-body">
+          <ul>
+            <li><strong>Grab</strong>：叫車、叫外送，必裝</li>
+            <li><strong>Google Maps</strong>：已收錄大量曼谷景點，離線地圖先下載</li>
+            <li><strong>Google Translate</strong>：下載泰文離線包，拍照翻譯功能超實用</li>
+            <li><strong>Wongnai</strong>：泰國版 Google 評論，找在地餐廳必備</li>
+            <li><strong>SIM 卡</strong>：在機場買 Tourist SIM，AIS 或 DTAC 都有 5-7 天無限流量方案</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tips-card">
+        <div class="tips-card-icon">🌡️</div>
+        <div class="tips-card-title">天氣 & 穿著</div>
+        <div class="tips-card-body">
+          <ul>
+            <li><strong>氣溫</strong>：白天約 34°C，夜晚 27°C，體感更熱</li>
+            <li><strong>雨季</strong>：6月為雨季，午後常有雷陣雨，快來快去，不影響行程</li>
+            <li><strong>折疊傘</strong>：必備，輕便款即可</li>
+            <li><strong>防曬</strong>：SPF 50+ 強力推薦，室外活動要隨時補擦</li>
+            <li><strong>進廟穿著</strong>：需蓋膝蓋 + 肩膀，建議帶一條薄圍巾備用</li>
+            <li><strong>商場溫度</strong>：冷氣很強，建議帶薄外套</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tips-card">
+        <div class="tips-card-icon">🙏</div>
+        <div class="tips-card-title">禮儀 & 文化</div>
+        <div class="tips-card-body">
+          <ul>
+            <li><strong>雙手合十「薩瓦迪卡」</strong>（女性）/ 「薩瓦迪克拉普」（男性）是最基本招呼</li>
+            <li><strong>不可摸頭</strong>：泰國人視頭部為神聖，不要隨便摸他人頭部</li>
+            <li><strong>尊重皇室</strong>：批評皇室是非法行為，謹言慎行</li>
+            <li><strong>進廟行為</strong>：保持安靜，不對佛像擺姿勢拍照，不背對佛像</li>
+            <li><strong>討價還價</strong>：夜市 / 街邊攤可殺價，大商場價格固定</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tips-card">
+        <div class="tips-card-icon">🆘</div>
+        <div class="tips-card-title">緊急聯絡</div>
+        <div class="tips-card-body">
+          <ul>
+            <li><strong>泰國警察</strong>：191</li>
+            <li><strong>旅遊警察</strong>：1155（英語服務）</li>
+            <li><strong>急救</strong>：1669</li>
+            <li><strong>台灣外交部緊急服務</strong>：+66-2-679-5093</li>
+            <li><strong>台灣在泰國貿易辦事處</strong>：+66-2-670-0228</li>
+            <li><strong>旅平險</strong>：出發前確認保單電話</li>
+            <li><strong>醒目提示</strong>：護照掃描備份存雲端，萬一遺失可快速補辦</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 伴手禮清單 -->
+    <div style="background:var(--parchment);border-radius:16px;padding:24px;margin-top:24px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--dark);margin-bottom:16px">🎁 必買伴手禮清單</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;font-size:13px;color:var(--warm)">
+        <div>
+          <strong style="color:var(--dark)">🧴 美妝藥妝</strong><br>
+          Mistine 泰國彩妝、AR 草本牙膏、泰國芭樂葉潔顏皂、Snail White 蝸牛霜
+        </div>
+        <div>
+          <strong style="color:var(--dark)">🫙 食品零食</strong><br>
+          泰國芒果乾（Dried Mango）、椰奶捲心酥（Thong Garden）、鬼臉嗆辣椒醬、泰式咖哩即食包
+        </div>
+        <div>
+          <strong style="color:var(--dark)">👜 生活用品</strong><br>
+          Naraya 尼龍包（ICONSIAM 旗艦店）、泰絲商品（Jim Thompson）、香茅精油、象圖蠟燭
+        </div>
+        <div>
+          <strong style="color:var(--dark)">🌿 草藥保健</strong><br>
+          Ya Dom 提神嗅鹽、草本按摩膏（Tiger Balm）、青草藥貼布、薑黃膠囊
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const map={cover:0,day1:1,day2:2,day3:3,day4:4,day5:5,day6:6,hotel:7,tips:8};
+  const btns=document.querySelectorAll('.nav-btn');
+  if(map[id]!==undefined) btns[map[id]].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
