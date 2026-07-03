@@ -146,9 +146,9 @@ footer{background:#0d1525;color:rgba(255,255,255,.3);text-align:center;padding:2
 <!-- NAV -->
 <nav>
   <button class="tab on" onclick="show('d1',this)">Day 1 · 布魯克林 × 中城</button>
-  <button class="tab" onclick="show('d2',this)">Day 2 · 普林斯頓大學一日</button>
-  <button class="tab" onclick="show('d3',this)">Day 3 · 大都會+Central Perk</button>
-  <button class="tab" onclick="show('d4',this)">Day 4 · 自由女神+華爾街</button>
+  <button class="tab" onclick="show('d2',this)">Day 2 · 自由女神+華爾街</button>
+  <button class="tab" onclick="show('d3',this)">Day 3 · 普林斯頓大學一日</button>
+  <button class="tab" onclick="show('d4',this)">Day 4 · 大都會+Central Perk</button>
 </nav>
 
 <!-- ===== DAY 1 ===== -->
@@ -347,11 +347,200 @@ footer{background:#0d1525;color:rgba(255,255,255,.3);text-align:center;padding:2
   </div>
 </div>
 
-<!-- ===== DAY 2 ===== -->
+<!-- ===== DAY 2 (自由女神/華爾街, moved from old Day4) ===== -->
 <div class="day" id="d2">
   <div class="day-tag">Day 02 · July 11, Saturday</div>
+  <h2 class="day-h">下城曼哈頓<br>🗽 自由女神 × 💰 華爾街</h2>
+  <p class="day-sub">一早搭渡輪前往 Liberty Island，在自由女神像腳下仰望這座 93 公尺高的美國精神象徵；回程後漫步金融區最核心地帶——華爾街交易所外觀、摸 Charging Bull 沾財氣、9/11 紀念廣場靜默片刻（Federal Hall 週末不一定開放，外觀拍照就好）；傍晚搭地鐵到 DUMBO 拍下曼哈頓橋的經典畫面，去 Pebble Beach 河邊把布魯克林大橋和天際線一起拍進照片，再搭地鐵回時代廣場吃頓道地美式晚餐，感受紐約夜晚最喧鬧的一面，四人先熱身這趟紐約行（另外兩人 Day 3 才會合流）。</p>
+
+  <div class="mapbox">
+    <h4>📍 今日路線示意圖</h4>
+    <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+      <rect width="560" height="320" fill="#f0ece4"/>
+      <g stroke="#ddd" stroke-width="1" fill="none">
+        <line x1="0" y1="80" x2="560" y2="80"/>
+        <line x1="0" y1="160" x2="560" y2="160"/>
+        <line x1="0" y1="240" x2="560" y2="240"/>
+        <line x1="140" y1="0" x2="140" y2="320"/>
+        <line x1="280" y1="0" x2="280" y2="320"/>
+        <line x1="420" y1="0" x2="420" y2="320"/>
+      </g>
+      <!-- New York Harbor -->
+      <rect x="0" y="232" width="560" height="88" fill="#c8e6f5" opacity="0.55"/>
+      <text x="280" y="302" font-size="9" fill="#4a9bc4" font-family="sans-serif" text-anchor="middle">New York Harbor</text>
+      <!-- Liberty Island -->
+      <ellipse cx="72" cy="272" rx="24" ry="14" fill="#c8e6c9" opacity="0.9"/>
+      <text x="54" y="268" font-size="8" fill="#2e7d32" font-family="sans-serif">Liberty</text>
+      <text x="58" y="279" font-size="8" fill="#2e7d32" font-family="sans-serif">Island</text>
+      <!-- Ellis Island -->
+      <ellipse cx="140" cy="262" rx="17" ry="9" fill="#c8e6c9" opacity="0.7"/>
+      <text x="127" y="265" font-size="7" fill="#2e7d32" font-family="sans-serif">Ellis Is.</text>
+      <!-- Ferry route (blue dashed): Battery Park → Liberty → Ellis → Battery Park -->
+      <polyline points="185,228 72,268 140,260 185,228" stroke="#4a9bc4" stroke-width="2" fill="none" stroke-dasharray="7,4"/>
+      <!-- Land route -->
+      <polyline points="185,228 210,200 210,172 200,150 290,150 360,168" stroke="#c9a84c" stroke-width="2.5" fill="none" stroke-dasharray="6,4"/>
+      <!-- 1 Battery Park -->
+      <circle cx="185" cy="228" r="10" fill="#162040"/>
+      <text x="201" y="224" font-size="10" fill="#162040" font-family="sans-serif">Battery Park ⛴</text>
+      <!-- 2 Statue of Liberty -->
+      <circle cx="72" cy="268" r="12" fill="#2e7d32"/>
+      <text x="34" y="254" font-size="10" fill="#162040" font-family="sans-serif">🗽 自由女神</text>
+      <!-- 3 Charging Bull -->
+      <circle cx="210" cy="200" r="10" fill="#c9a84c"/>
+      <text x="226" y="196" font-size="10" fill="#162040" font-family="sans-serif">Charging Bull 🐂</text>
+      <!-- 4 Wall Street -->
+      <circle cx="210" cy="172" r="10" fill="#162040"/>
+      <text x="226" y="176" font-size="10" fill="#162040" font-family="sans-serif">Wall Street 💰</text>
+      <!-- 5 9/11 Memorial + Oculus -->
+      <circle cx="200" cy="150" r="10" fill="#162040"/>
+      <text x="216" y="154" font-size="10" fill="#162040" font-family="sans-serif">9/11 Memorial + Oculus</text>
+      <!-- 6 Seaport Dinner -->
+      <circle cx="360" cy="168" r="10" fill="#d44a3a"/>
+      <text x="320" y="155" font-size="10" fill="#162040" font-family="sans-serif">🍝 Carmine's 晚餐</text>
+      <!-- Numbers -->
+      <text x="181" y="233" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">1</text>
+      <text x="68" y="273" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">2</text>
+      <text x="206" y="205" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">3</text>
+      <text x="206" y="177" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">4</text>
+      <text x="196" y="155" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">5</text>
+      <text x="356" y="173" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">6</text>
+      <!-- Legend -->
+      <line x1="20" y1="36" x2="46" y2="36" stroke="#4a9bc4" stroke-width="2" stroke-dasharray="7,4"/>
+      <text x="50" y="40" font-size="9" fill="#666" font-family="sans-serif">渡輪路線</text>
+      <line x1="110" y1="36" x2="136" y2="36" stroke="#c9a84c" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="140" y="40" font-size="9" fill="#666" font-family="sans-serif">步行路線</text>
+      <!-- Label -->
+      <text x="270" y="115" font-size="11" fill="#aaa" font-family="sans-serif" font-weight="bold" text-anchor="middle">Lower Manhattan</text>
+    </svg>
+    <a class="gmap-btn" href="https://www.google.com/maps/dir/135+Saint+Pauls+Ave,Jersey+City,NJ+07306/Battery+Park,New+York/Liberty+Island,New+York/Charging+Bull,New+York/New+York+Stock+Exchange,New+York/National+September+11+Memorial,New+York/DUMBO+Manhattan+Bridge+View,Brooklyn,New+York/Pebble+Beach+Brooklyn+Bridge+Park,New+York/Carmine's+200+W+44th+St+New+York/Times+Square,New+York" target="_blank" rel="noopener">📍 在 Google Maps 開啟 Day 2 路線</a>
+  </div>
+
+  <div class="tl">
+    <div class="ti">
+      <div class="ti-dot b"></div>
+      <div class="ti-time">07:30 AM · 🏠 從住宿出發</div>
+      <div class="ti-name">Jersey City Journal Square → Battery Park（最近的一天！）</div>
+      <div class="ti-desc">今天是四天中交通最方便的一天！步行 10 分鐘到 Journal Square PATH 站，搭 PATH 直達 World Trade Center（WTC）站，約 20 分鐘。出站後步行 7–10 分鐘即到 Battery Park 的 Castle Clinton 取票口，比從中城出發省 20 分鐘。全程約 35 分鐘，可以從容取票、安檢，趕上 8:30 的渡輪。</div>
+      <span class="ti-tag">🚇 PATH Journal Square → WTC · $2.90 · 約 35 分鐘 · 最快！</span>
+    </div>
+    <div class="ti">
+      <div class="ti-dot b"></div>
+      <div class="ti-time">08:30 AM</div>
+      <div class="ti-name">⛴ Statue Cruises 渡輪出發（Battery Park）</div>
+      <div class="ti-desc">到 Battery Park 的 Castle Clinton 取票口取票，提前 30 分鐘到場，通過安檢後登船出發。</div>
+      <div class="special">
+        <div class="badge">🗽 自由女神島渡輪</div>
+        <h3>Statue Cruises — Liberty &amp; Ellis Island</h3>
+        <p>📍 出發：Castle Clinton, Battery Park（地鐵 Bowling Green 站旁）<br>🎫 票價：<b>約 $24 USD / 人</b>（含 Ellis Island）｜<b>提前在 statuecruises.com 購票</b><br>⏰ 渡輪每 20–30 分鐘一班，往返+參觀約 3 小時<br>⚠️ 7/11 是週六夏季旺季熱門時段，建議至少提前 1–2 週上 statuecruises.com 訂票，避免額滿<br><br>🗽 <b>Liberty Island</b>：神像基座免費進入；<b>皇冠層（Crown）需特別預訂</b>，通常提前數月售罄<br>🏛 <b>Ellis Island</b>：移民博物館，回程順道參觀，記錄美國移民歷史<br><br>💡 去程坐船右側最靠近自由女神，回程坐左側欣賞曼哈頓天際線</p>
+      </div>
+    </div>
+    <div class="ti">
+      <div class="ti-dot"></div>
+      <div class="ti-time">09:00–11:30 AM</div>
+      <div class="ti-name">🗽 Liberty Island 自由女神像</div>
+      <div class="ti-desc">踏上 Liberty Island，93 公尺高的自由女神像從這裡看才有真正的壓迫感！可以進入基座（免費），或爬上皇冠層俯瞰紐約港。Island 上還有解說牌和女神像博物館，能了解這座 1886 年法美友誼之作的建造歷史。回程順道停靠 Ellis Island 移民博物館。</div>
+      <span class="ti-tag">基座免費 · 皇冠另購 · 含 Ellis Island</span>
+    </div>
+    <div class="ti">
+      <div class="ti-dot r"></div>
+      <div class="ti-time">12:30 PM · 午餐</div>
+      <div class="ti-name">🌮 Los Tacos No. 1（金融區）</div>
+      <div class="ti-desc">從 Battery Park 步行 8 分鐘到 Exchange Place，就在華爾街南邊，順路吃完就能接著逛華爾街。晚點傍晚還會吃 Joe's Pizza，中午先來點道地墨西哥塔可換個口味。</div>
+      <div class="rc">
+        <div class="rc-name">Los Tacos No. 1 — Wall Street</div>
+        <div class="rc-info"><span class="rc-star">⭐ 4.6</span> Google &nbsp;｜&nbsp; 67 Exchange Pl, New York, NY 10005（金融區）｜ 11am–10pm<br>紐約人氣爆棚的塔可攤，招牌 Adobada（醃豬肉）、Al Pastor、酪梨玉米餅（Quesadilla）都必點，站著吃、無座位、翻桌快。每人 <b>$15–20 USD</b></div>
+      </div>
+    </div>
+    <div class="ti">
+      <div class="ti-dot"></div>
+      <div class="ti-time">13:30 PM</div>
+      <div class="ti-name">💰 Wall Street 華爾街</div>
+      <div class="ti-desc">從 Stone Street 步行 3 分鐘即到 Wall Street。漫步全球最重要的金融街道，經過<b>紐約證券交易所（NYSE）</b>莊嚴的希臘式廊柱門面、以及建於 1697 年的<b>Trinity Church</b>（免費，漢密頓長眠於此教堂墓地）。<b>Federal Hall</b>（喬治華盛頓就職典禮地）平日 9am–5pm 開放，週六原則上不開放（僅夏季偶爾例外），這天多半只能在外觀拍照，想入內建議先致電 212-825-6990 確認。</div>
+      <span class="ti-tag">免費 · Wall St / Broad St 地鐵站步行 2 分鐘</span>
+    </div>
+    <div class="ti">
+      <div class="ti-dot"></div>
+      <div class="ti-time">14:30 PM</div>
+      <div class="ti-name">🐂 Charging Bull &amp; Fearless Girl</div>
+      <div class="ti-desc">從 Wall St 往南走 3 分鐘到 Bowling Green，全球最知名的銅牛雕像！摸牛角沾財氣，四個人一起拍合照是必備行程。旁邊的「無畏女孩」雕像與銅牛四目相對，是另一個打卡亮點。</div>
+      <span class="ti-tag">免費 · Bowling Green 地鐵站旁</span>
+    </div>
+    <div class="ti">
+      <div class="ti-dot"></div>
+      <div class="ti-time">15:30 PM</div>
+      <div class="ti-name">🕊 9/11 紀念廣場 &amp; Oculus</div>
+      <div class="ti-desc">步行 8 分鐘到 9/11 National Memorial——兩個巨型瀑布水池靜默莊嚴，池邊刻著 2977 位罹難者的名字。旁邊的 Oculus 是 Santiago Calatrava 設計、像展翅鳥兒的白色地鐵站，是紐約最美的建築之一，可以免費進去拍照逛逛。</div>
+      <span class="ti-tag">紀念廣場免費 · Oculus 免費進入</span>
+    </div>
+    <div class="ti">
+      <div class="ti-dot b"></div>
+      <div class="ti-time">16:15 PM</div>
+      <div class="ti-name">🚇 搭地鐵到 DUMBO</div>
+      <div class="ti-desc">從 9/11 Memorial 步行 5 分鐘到 Fulton St 地鐵站，搭 A/C 線往 Brooklyn 方向 2 站到 High St–Brooklyn Bridge，出站再步行 7 分鐘到 Manhattan Bridge View。走了一整天的自由女神島和華爾街，這段先用地鐵省腳力。</div>
+      <span class="ti-tag">🚇 A/C 地鐵 Fulton St → High St · $2.90 · 約 20 分鐘</span>
+    </div>
+    <div class="ti">
+      <div class="ti-dot"></div>
+      <div class="ti-time">16:45 PM</div>
+      <div class="ti-name">📸 DUMBO · Manhattan Bridge View</div>
+      <div class="ti-desc">走到 Washington St 和 Water St 路口，就是那張曼哈頓橋框住的經典照！四個人輪流拍、也可以合照，傍晚時分光線正好。</div>
+      <span class="ti-tag">免費 · 傍晚光線最美</span>
+    </div>
+    <div class="ti">
+      <div class="ti-dot"></div>
+      <div class="ti-time">17:00 PM</div>
+      <div class="ti-name">🏖 Pebble Beach</div>
+      <div class="ti-desc">從 Manhattan Bridge View 沿河濱步行 5 分鐘就到，是 Brooklyn Bridge Park 裡一小段鋪滿鵝卵石的河岸，正對曼哈頓大橋和下曼哈頓天際線，人潮比正式拍照點少很多，很適合坐下來吹風、踩踩石頭，在這裡把布魯克林大橋和天際線一起拍進照片。</div>
+      <span class="ti-tag">免費 · 適合坐下來放空</span>
+    </div>
+    <div class="ti">
+      <div class="ti-dot b"></div>
+      <div class="ti-time">17:25 PM</div>
+      <div class="ti-name">🚇 搭地鐵到時代廣場</div>
+      <div class="ti-desc">從 Pebble Beach 步行約 10 分鐘到 York St 站，搭 F 線一班車直達 42 St–Bryant Park，不用轉乘，約 25–30 分鐘，出站走 3 分鐘就是時代廣場。今天不走布魯克林橋了，直接用地鐵把體力留到晚上。</div>
+      <span class="ti-tag">🚇 F 線 York St → 42 St–Bryant Park · $2.90 · 約 30 分鐘</span>
+    </div>
+    <div class="ti">
+      <div class="ti-dot r"></div>
+      <div class="ti-time">18:30 PM · 最後晚餐</div>
+      <div class="ti-name">🍝 Carmine's（Times Square）</div>
+      <div class="ti-desc">紐約經營超過 35 年的南義家庭式餐廳，就在百老匯劇院區中心，離時代廣場步行 5 分鐘。菜是家庭式大份共享，四個人一起點也很划算，吃完直接走出去就是時代廣場的霓虹燈牆，是這趟紐約行第一個晚上的熱鬧收尾。</div>
+      <div class="rc">
+        <div class="rc-name">Carmine's — Times Square</div>
+        <div class="rc-info"><span class="rc-star">⭐ 4.5</span> Google &nbsp;｜&nbsp; 200 W 44th St, New York, NY 10036（劇院區）<br>⏰ 每日約 11:30–23:00<br>招牌雞肉帕瑪森、伏特加醬寬扁麵、肉丸都走大份共享路線，四人一起點 2–3 道主菜就很足夠。每人 <b>$40–55 USD</b><br>📅 訂位：<a href="https://carminesnyc.com/reservations" target="_blank" rel="noopener" style="color:var(--red)">carminesnyc.com/reservations</a></div>
+      </div>
+    </div>
+    <div class="ti">
+      <div class="ti-dot r"></div>
+      <div class="ti-time">20:15 PM</div>
+      <div class="ti-name">✨ 時代廣場夜晚</div>
+      <div class="ti-desc">吃完飯就在時代廣場走走，感受這個全世界最喧鬧的十字路口在夜晚的樣子——LED 廣告牆、人潮、霓虹燈，跟 Day 1 白天來的印象完全不同，這是四人紐約行的第一個夜晚，明天一早要開車去普林斯頓，記得別逛太晚。</div>
+    </div>
+    <div class="ti">
+      <div class="ti-dot b"></div>
+      <div class="ti-time">21:00 PM · 🏠 返回住宿</div>
+      <div class="ti-name">Times Square → Jersey City Journal Square</div>
+      <div class="ti-desc">從 Times Square 往南步行約 10 分鐘，到 33rd St PATH 站（33rd & 6th Ave）。搭 PATH 直達 Journal Square 約 25 分鐘，再步行 10 分鐘回住宿。全程約 45 分鐘。明天一早要開車去普林斯頓，記得早點休息。</div>
+      <span class="ti-tag">🚇 PATH 33 St → Journal Square · 約 45 分鐘</span>
+    </div>
+  </div>
+
+  <div class="budget">
+    <h4>💰 Day 2 每人預估花費（USD）</h4>
+    <div class="br"><span>交通（地鐵）</span><span>$12</span></div>
+    <div class="br"><span>🗽 自由女神渡輪票</span><span>$24</span></div>
+    <div class="br"><span>午餐 Los Tacos No. 1</span><span>$18</span></div>
+    <div class="br"><span>晚餐 Carmine's</span><span>$48</span></div>
+    <div class="br"><span>飲料/小點</span><span>$8</span></div>
+    <div class="btotal"><span>合計</span><span class="amt">≈ $110 / 人</span></div>
+  </div>
+</div>
+
+<!-- ===== DAY 3 (普林斯頓, moved from old Day2) ===== -->
+<div class="day" id="d3">
+  <div class="day-tag">Day 03 · July 12, Sunday</div>
   <h2 class="day-h">🎓 普林斯頓大學一日<br>Princeton × MSG × 自煮晚餐</h2>
-  <p class="day-sub">開車走 NJ Turnpike 南下，用半天時間逛完普林斯頓大學校園、剛重新開幕的藝術博物館，在 Palmer Square 吃頓悠閒午餐；下午開車返回澤西城停好車，搭 PATH 進城到尼克隊主場 Madison Square Garden 周邊逛逛（球季休兵中，以外觀、官方商店、Herald Square、Koreatown 為主）；回程搭 PATH 到 Journal Square 後先空手走回住宿，再開車去 ShopRite 採買食材（車全程停在住宿附近的免費車位，不會有超市停車場只限顧客、久留恐被拖吊的風險），晚上回民宿自己下廚，飯後開車 5–10 分鐘到 Lincoln Park 看 20:30 的日落，悠閒收尾第二天。</p>
+  <p class="day-sub">今天六人一起開車走 NJ Turnpike 南下普林斯頓——建議租一台大車或分兩台車，記得先確認停車場能停下。因為是週日，藝術博物館中午 12 點才開，所以先在校園多走走再進館看展，在 Palmer Square 吃頓悠閒午餐；下午開車返回澤西城停好車，搭 PATH 進城到尼克隊主場 Madison Square Garden 周邊逛逛（球季休兵中，以外觀、官方商店、Herald Square、Koreatown 為主）；回程搭 PATH 到 Journal Square 後先空手走回住宿，再開車去 ShopRite 採買六人份食材（車全程停在住宿附近的免費車位，不會有超市停車場只限顧客、久留恐被拖吊的風險），晚上回民宿自己下廚，飯後開車 5–10 分鐘到 Lincoln Park 看 20:29 的日落，悠閒收尾第三天。</p>
 
   <div class="mapbox">
     <h4>📍 今日路線示意圖</h4>
@@ -422,7 +611,7 @@ footer{background:#0d1525;color:rgba(255,255,255,.3);text-align:center;padding:2
       <line x1="210" y1="30" x2="236" y2="30" stroke="#c9a84c" stroke-width="2" stroke-dasharray="6,4"/>
       <text x="240" y="34" font-size="9" fill="#666" font-family="sans-serif">步行/短程</text>
     </svg>
-    <a class="gmap-btn" href="https://www.google.com/maps/dir/135+Saint+Pauls+Ave,Jersey+City,NJ+07306/1+Nassau+Hall,Princeton,NJ+08544/45+Elm+Dr,Princeton,NJ+08544/242+Nassau+St,Princeton,NJ+08542/4+Pennsylvania+Plaza,New+York,NY+10001/135+Saint+Pauls+Ave,Jersey+City,NJ+07306/299+Academy+St,Jersey+City,NJ+07306/135+Saint+Pauls+Ave,Jersey+City,NJ+07306/Lincoln+Park,Jersey+City,NJ/135+Saint+Pauls+Ave,Jersey+City,NJ+07306" target="_blank" rel="noopener">📍 在 Google Maps 開啟 Day 2 路線</a>
+    <a class="gmap-btn" href="https://www.google.com/maps/dir/135+Saint+Pauls+Ave,Jersey+City,NJ+07306/1+Nassau+Hall,Princeton,NJ+08544/45+Elm+Dr,Princeton,NJ+08544/242+Nassau+St,Princeton,NJ+08542/4+Pennsylvania+Plaza,New+York,NY+10001/135+Saint+Pauls+Ave,Jersey+City,NJ+07306/299+Academy+St,Jersey+City,NJ+07306/135+Saint+Pauls+Ave,Jersey+City,NJ+07306/Lincoln+Park,Jersey+City,NJ/135+Saint+Pauls+Ave,Jersey+City,NJ+07306" target="_blank" rel="noopener">📍 在 Google Maps 開啟 Day 3 路線</a>
   </div>
 
   <div class="tl">
@@ -430,7 +619,7 @@ footer{background:#0d1525;color:rgba(255,255,255,.3);text-align:center;padding:2
       <div class="ti-dot b"></div>
       <div class="ti-time">09:00 AM · 🏠 開車出發</div>
       <div class="ti-name">Jersey City → Princeton, NJ</div>
-      <div class="ti-desc">從住宿開車走 NJ Turnpike 轉 US-1 南下，車程約 46 英里、55 分鐘（視路況可能略長）。四人建議提前查好停車場，推薦 Spring Street Garage 或 University Place Garage，都在校園核心區步行 5 分鐘內。</div>
+      <div class="ti-desc">從住宿開車走 NJ Turnpike 轉 US-1 南下，車程約 46 英里、55 分鐘（視路況可能略長）。六人建議提前查好停車場，推薦 Spring Street Garage 或 University Place Garage，都在校園核心區步行 5 分鐘內，若開兩台車記得訂相鄰車位。</div>
       <span class="ti-tag">🚗 開車約 55 分鐘 · 46 英里</span>
     </div>
     <div class="ti">
@@ -444,21 +633,21 @@ footer{background:#0d1525;color:rgba(255,255,255,.3);text-align:center;padding:2
       <div class="ti-dot"></div>
       <div class="ti-time">10:15 AM</div>
       <div class="ti-name">🏛 Nassau Hall + 校園漫步</div>
-      <div class="ti-desc">正對校門的 Nassau Hall 建於 1756 年，是普林斯頓最古老的建築，美國獨立戰爭時期還曾短暫作為國會所在地。往裡走可以看到哥德式的 Princeton University Chapel 和知名地標 Blair Arch，四人慢慢走拍照，感受長春藤名校氣氛。</div>
-      <span class="ti-tag">免費 · 校園開放參觀</span>
+      <div class="ti-desc">正對校門的 Nassau Hall 建於 1756 年，是普林斯頓最古老的建築，美國獨立戰爭時期還曾短暫作為國會所在地。往裡走可以看到哥德式的 Princeton University Chapel 和知名地標 Blair Arch，六人慢慢走拍照，感受長春藤名校氣氛。博物館中午才開，可以多花點時間在校園晃晃。</div>
+      <span class="ti-tag">免費 · 校園開放參觀，建議停留約 1.5 小時</span>
     </div>
     <div class="ti">
       <div class="ti-dot"></div>
-      <div class="ti-time">11:00 AM</div>
+      <div class="ti-time">12:00 PM</div>
       <div class="ti-name">🎨 Princeton University Art Museum</div>
-      <div class="ti-desc">2025 年 10 月 31 日剛重新開幕的全新館舍，由建築師 David Adjaye 操刀，14.6 萬平方英尺、32 個展廳，空間比舊館大一倍，全館<b>免費入場</b>。你們去的這天剛好還看得到兩檔特展：「Willem de Kooning: The Breakthrough Years, 1945–50」（展至 7/26，抽象表現主義大師關鍵時期作品）和「Photography as a Way of Life」（展至 9/7，Minor White、Aaron Siskind、Harry Callahan 三位攝影大師回顧）。常設館藏推薦看莫內《睡蓮》、安迪沃荷《Blue Marilyn》，以及羅丹、馬奈、竇加等歐洲大師作品。</div>
-      <span class="ti-tag">免費入場 · 建議停留約 1 小時</span>
+      <div class="ti-desc">週日開放時間是中午 12 點到下午 5 點。2025 年 10 月 31 日剛重新開幕的全新館舍，由建築師 David Adjaye 操刀，14.6 萬平方英尺、32 個展廳，空間比舊館大一倍，全館<b>免費入場</b>。你們去的這天剛好還看得到兩檔特展：「Willem de Kooning: The Breakthrough Years, 1945–50」（展至 7/26，抽象表現主義大師關鍵時期作品）和「Photography as a Way of Life」（展至 9/7，Minor White、Aaron Siskind、Harry Callahan 三位攝影大師回顧）。常設館藏推薦看莫內《睡蓮》、安迪沃荷《Blue Marilyn》，以及羅丹、馬奈、竇加等歐洲大師作品。</div>
+      <span class="ti-tag">免費入場 · 週日 12:00 開館，建議停留約 1 小時</span>
     </div>
     <div class="ti">
       <div class="ti-dot r"></div>
-      <div class="ti-time">12:00 PM · 午餐</div>
+      <div class="ti-time">13:15 PM · 午餐</div>
       <div class="ti-name">🥪 Hoagie Haven</div>
-      <div class="ti-desc">走路 5–8 分鐘到 Nassau St，普林斯頓學生最愛的潛艇堡名店，份量超大又平價，四人吃這間划算又能吃飽。</div>
+      <div class="ti-desc">走路 5–8 分鐘到 Nassau St，普林斯頓學生最愛的潛艇堡名店，份量超大又平價，六人吃這間划算又能吃飽，人多可以多點幾種口味分著吃。</div>
       <div class="rc">
         <div class="rc-name">Hoagie Haven</div>
         <div class="rc-info"><span class="rc-star">⭐ 高評</span> Yelp &nbsp;｜&nbsp; 242 Nassau St, Princeton<br>招牌 Sanchez、Chicken Parm 潛艇堡都是人氣首選，份量紮實、cp值高。每人 <b>$10–15 USD</b></div>
@@ -466,112 +655,112 @@ footer{background:#0d1525;color:rgba(255,255,255,.3);text-align:center;padding:2
     </div>
     <div class="ti">
       <div class="ti-dot"></div>
-      <div class="ti-time">13:15 PM</div>
+      <div class="ti-time">14:00 PM</div>
       <div class="ti-name">🛍 Palmer Square 小逛</div>
       <div class="ti-desc">飯後在廣場周邊逛逛獨立小店，或去 Small World Coffee 買杯咖啡當伴手禮，準備開車回程。</div>
       <span class="ti-tag">免費逛</span>
     </div>
     <div class="ti">
       <div class="ti-dot b"></div>
-      <div class="ti-time">13:30 PM · 開車返回</div>
+      <div class="ti-time">14:15 PM · 開車返回</div>
       <div class="ti-name">Princeton → Jersey City</div>
       <div class="ti-desc">原路開車北返，車程約 1 小時，把車停回住宿附近——晚上要煮飯，先把車位卡好。普林斯頓的校園、博物館、午餐半天都體驗到了，接下來直接轉場進城。</div>
       <span class="ti-tag">🚗 開車約 1 小時</span>
     </div>
     <div class="ti">
       <div class="ti-dot b"></div>
-      <div class="ti-time">14:45 PM</div>
+      <div class="ti-time">15:30 PM</div>
       <div class="ti-name">🚶 住宿 → Journal Square PATH 站</div>
       <div class="ti-desc">停好車後不進屋，直接走路約 10 分鐘到 Journal Square PATH 站，準備搭車進城逛 MSG。</div>
       <span class="ti-tag">🚶 約 10 分鐘</span>
     </div>
     <div class="ti">
       <div class="ti-dot"></div>
-      <div class="ti-time">15:00 PM</div>
+      <div class="ti-time">15:45 PM</div>
       <div class="ti-name">🚇 PATH：Journal Square → 33rd Street</div>
       <div class="ti-desc">PATH 直達 33rd Street 站，約 20–23 分鐘，單程 $3，出站就在 MSG 旁邊，不用轉車。</div>
       <span class="ti-tag">🚇 約 22 分鐘 · $3/人</span>
     </div>
     <div class="ti">
       <div class="ti-dot"></div>
-      <div class="ti-time">15:25 PM</div>
+      <div class="ti-time">16:10 PM</div>
       <div class="ti-name">🏀 Madison Square Garden 周邊 + 購物</div>
       <div class="ti-desc">尼克隊主場！7 月是球季休兵期，官方 All Access Tour 目前沒有場次，所以這次以外觀拍照、The Garden 官方商店（7th Ave，31st–33rd St 之間，Knicks 周邊商品都在這）為主。往東步行 2 分鐘就是 <b>Herald Square</b>，<b>Macy's 旗艦店</b>（151 W 34th St）是全美最大百貨公司，一次逛 10 層樓，逛累了旁邊還有 H&amp;M、Manhattan Mall 可以順路。想再多逛，往東走到 <b>Koreatown（32nd St，Broadway 到 5th Ave 之間）</b>，K-beauty 美妝店、K-pop 周邊小店、韓國超市和甜點店一路排開，補貨很方便；喜歡精品的話，5th Avenue 精品街步行約 10 分鐘可達，Nordstrom、Zara、Uniqlo 等旗艦店都在附近。這一帶跟 Day 1 中城範圍有點重疊，逛的重點放在 MSG 本身、Herald Square 和 Koreatown，避免重複走 Day 1 去過的地方。</div>
       <span class="ti-tag">免費逛街 · 商店消費自理</span>
     </div>
     <div class="ti">
       <div class="ti-dot b"></div>
-      <div class="ti-time">17:15 PM</div>
+      <div class="ti-time">17:30 PM</div>
       <div class="ti-name">🚇 PATH：33rd Street → Journal Square</div>
       <div class="ti-desc">原路搭 PATH 返回 Journal Square，約 20–23 分鐘。</div>
       <span class="ti-tag">🚇 約 22 分鐘 · $3/人</span>
     </div>
     <div class="ti">
       <div class="ti-dot b"></div>
-      <div class="ti-time">17:40 PM · 🏠 走回民宿</div>
+      <div class="ti-time">17:55 PM · 🏠 走回民宿</div>
       <div class="ti-name">Journal Square → 住宿</div>
       <div class="ti-desc">先空手走路約 10 分鐘回住宿，把車開出來，準備開車去採買——車全程停在住宿附近的免費停車位，不會被拖吊，也不用扛著食材走遠路。</div>
       <span class="ti-tag">🚶 步行約 10 分鐘</span>
     </div>
     <div class="ti">
       <div class="ti-dot r"></div>
-      <div class="ti-time">18:00 PM · 採買</div>
+      <div class="ti-time">18:15 PM · 採買</div>
       <div class="ti-name">🚗 開車去 ShopRite（Journal Square 店）</div>
-      <div class="ti-desc">從住宿開車過去只要約 5 分鐘，選擇齊全、有肉品海鮮和蔬果，四人一起採買今晚要煮的食材，買完直接放進後車廂，不用手提走路。</div>
+      <div class="ti-desc">從住宿開車過去只要約 5 分鐘，選擇齊全、有肉品海鮮和蔬果，六人一起採買今晚要煮的食材，買完直接放進後車廂，不用手提走路。</div>
       <div class="rc">
         <div class="rc-name">ShopRite — Journal Square</div>
-        <div class="rc-info">Jersey City 在地大型連鎖超市，生鮮、乾貨、調味料一次買齊。四人份晚餐食材每人約 <b>$10–15 USD</b></div>
+        <div class="rc-info">Jersey City 在地大型連鎖超市，生鮮、乾貨、調味料一次買齊。六人份晚餐食材每人約 <b>$10–15 USD</b></div>
       </div>
       <span class="ti-tag">🚗 開車約 5 分鐘</span>
     </div>
     <div class="ti">
       <div class="ti-dot b"></div>
-      <div class="ti-time">18:40 PM · 🏠 開車回民宿</div>
+      <div class="ti-time">18:55 PM · 🏠 開車回民宿</div>
       <div class="ti-name">ShopRite → 住宿</div>
       <div class="ti-desc">採買完直接開車回住宿，約 5 分鐘，把車停回原本的免費車位，今天不用再進城，晚上就在家輕鬆下廚。</div>
       <span class="ti-tag">🚗 開車約 5 分鐘</span>
     </div>
     <div class="ti">
       <div class="ti-dot"></div>
-      <div class="ti-time">19:00 PM · 🍳 自煮晚餐</div>
+      <div class="ti-time">19:15 PM · 🍳 自煮晚餐</div>
       <div class="ti-name">民宿廚房開伙</div>
-      <div class="ti-desc">四人一起分工下廚，比起餐廳吃飯多一份親手做的成就感，也省下一筆餐費。抓 19:45 前吃完，留一點空檔給晚上的日落行程。</div>
-      <span class="ti-tag">四人份食材已備妥</span>
+      <div class="ti-desc">六人一起分工下廚，人多剛好能同時處理更多道菜，比起餐廳吃飯多一份親手做的成就感，也省下一筆餐費。抓 20:00 前吃完，留一點空檔給晚上的日落行程。</div>
+      <span class="ti-tag">六人份食材已備妥</span>
     </div>
     <div class="ti">
       <div class="ti-dot r"></div>
-      <div class="ti-time">20:05 PM · 🌇 日落時刻</div>
+      <div class="ti-time">20:10 PM · 🌇 日落時刻</div>
       <div class="ti-name">開車去 Lincoln Park 看日落</div>
-      <div class="ti-desc">吃完飯開車約 5–10 分鐘到 Lincoln Park——澤西城最大的公園，湖畔草坪視野開闊、免費停車，是在地人公認看紐約天際線日落的口袋名單，比市區觀景台安靜悠閒又不用花錢。7/11 當地日落時間 20:30，抓 20:15 前到場找個湖邊位置，親眼看夕陽落下、天空從橘紅轉靛藍。</div>
-      <span class="ti-tag">🚗 開車約 5–10 分鐘 · 免費 · 日落 20:30</span>
+      <div class="ti-desc">吃完飯開車約 5–10 分鐘到 Lincoln Park——澤西城最大的公園，湖畔草坪視野開闊、免費停車，是在地人公認看紐約天際線日落的口袋名單，比市區觀景台安靜悠閒又不用花錢。7/12 當地日落時間 20:29，抓 20:20 前到場找個湖邊位置，親眼看夕陽落下、天空從橘紅轉靛藍。</div>
+      <span class="ti-tag">🚗 開車約 5–10 分鐘 · 免費 · 日落 20:29</span>
     </div>
     <div class="ti">
       <div class="ti-dot b"></div>
       <div class="ti-time">21:00 PM · 🏠 開車回民宿</div>
       <div class="ti-name">Lincoln Park → 住宿</div>
-      <div class="ti-desc">看完日落開車回住宿，約 5–10 分鐘，悠閒收尾第二天。</div>
+      <div class="ti-desc">看完日落開車回住宿，約 5–10 分鐘，悠閒收尾第三天。</div>
       <span class="ti-tag">🚗 開車約 5–10 分鐘</span>
     </div>
   </div>
 
   <div class="budget">
-    <h4>💰 Day 2 每人預估花費（USD）</h4>
+    <h4>💰 Day 3 每人預估花費（USD）</h4>
     <div class="br"><span>交通（油錢均攤 + 停車）</span><span>$15</span></div>
     <div class="br"><span>PATH 來回（Journal Sq ↔ 33 St）</span><span>$6</span></div>
     <div class="br"><span>Princeton University Art Museum</span><span>免費 🎉</span></div>
     <div class="br"><span>午餐 Hoagie Haven</span><span>$12</span></div>
     <div class="br"><span>MSG 周邊逛街</span><span>免費 🎉</span></div>
-    <div class="br"><span>ShopRite 採買（四人晚餐食材）</span><span>$12</span></div>
+    <div class="br"><span>ShopRite 採買（六人晚餐食材）</span><span>$12</span></div>
     <div class="br"><span>Lincoln Park 日落</span><span>免費 🎉</span></div>
     <div class="btotal"><span>合計</span><span class="amt">≈ $45 / 人</span></div>
   </div>
 </div>
 
-<!-- ===== DAY 3 ===== -->
-<div class="day" id="d3">
-  <div class="day-tag">Day 03 · July 12, Sunday</div>
+<!-- ===== DAY 4 (大都會/Central Perk, moved from old Day3) ===== -->
+<div class="day" id="d4">
+  <div class="day-tag">Day 04 · July 13, Monday</div>
   <h2 class="day-h">上東城 · 藝術 &amp; 六人行<br>大都會博物館 + Central Perk</h2>
-  <p class="day-sub">今天是文青＋影迷日。早上在中央公園晨走，接著殺進大都會藝術博物館看三小時，下午到時代廣場先吃 Joe's Pizza，再走進 Central Perk——就是《六人行》裡那間讓六個好友說了十年廢話的咖啡廳，2025 年底剛在紐約開設永久店面！接著搭地鐵到 Hudson Yards，在 Vessel 腳下拍張照就走進 High Line，一路散步到南端先去 Chelsea Market 吃晚餐，再走到河上的 Little Island 看日落收尾。</p>
+  <p class="day-sub">六人行最後一天，也是文青＋影迷日。原本要吃的 Barney Greengrass 週一公休，早餐改成《六人行》《慾望城市》《歡樂單身派對》都出現過的 H&amp;H Bagels，跟下午要去的 Central Perk 湊成雙重影迷朝聖。早上退房前記得先跟房東確認行李能不能寄放到晚上，接著在中央公園晨走、殺進大都會藝術博物館看三小時，下午到時代廣場先吃 Joe's Pizza，再走進 Central Perk——就是《六人行》裡那間讓六個好友說了十年廢話的咖啡廳，2025 年底剛在紐約開設永久店面！接著搭地鐵到 Hudson Yards，在 Vessel 腳下拍張照就走進 High Line，一路散步到南端先去 Chelsea Market 吃晚餐，再走到河上的 Little Island 看日落（週一草坪封閉維護，改坐鵝卵石階梯區）收尾這趟六人紐約行。</p>
 
   <div class="mapbox">
     <h4>📍 今日路線示意圖</h4>
@@ -618,32 +807,32 @@ footer{background:#0d1525;color:rgba(255,255,255,.3);text-align:center;padding:2
       <text x="50" y="28" font-size="9" fill="#aaa" font-family="sans-serif">Upper East Side</text>
       <text x="50" y="305" font-size="9" fill="#aaa" font-family="sans-serif">Chelsea / West Village</text>
     </svg>
-    <a class="gmap-btn" href="https://www.google.com/maps/dir/135+Saint+Pauls+Ave,Jersey+City,NJ+07306/Barney+Greengrass+541+Amsterdam+Ave+New+York/Bethesda+Fountain+Central+Park+New+York/Metropolitan+Museum+of+Art+New+York/Joe's+Pizza+1435+Broadway+New+York/Central+Perk+20+Times+Square+New+York/Vessel+20+Hudson+Yards+New+York/High+Line+New+York/Chelsea+Market+New+York/Little+Island+New+York/135+Saint+Pauls+Ave,Jersey+City,NJ+07306" target="_blank" rel="noopener">📍 在 Google Maps 開啟 Day 3 路線</a>
+    <a class="gmap-btn" href="https://www.google.com/maps/dir/135+Saint+Pauls+Ave,Jersey+City,NJ+07306/H%26H+Bagels+1551+2nd+Ave+New+York/Bethesda+Fountain+Central+Park+New+York/Metropolitan+Museum+of+Art+New+York/Joe's+Pizza+1435+Broadway+New+York/Central+Perk+20+Times+Square+New+York/Vessel+20+Hudson+Yards+New+York/High+Line+New+York/Chelsea+Market+New+York/Little+Island+New+York/135+Saint+Pauls+Ave,Jersey+City,NJ+07306" target="_blank" rel="noopener">📍 在 Google Maps 開啟 Day 4 路線</a>
   </div>
 
   <div class="tl">
     <div class="ti">
       <div class="ti-dot b"></div>
       <div class="ti-time">07:15 AM · 🏠 從住宿出發</div>
-      <div class="ti-name">Jersey City Journal Square → 上西區（86th St）</div>
-      <div class="ti-desc">步行 10 分鐘到 Journal Square PATH 站，搭 PATH 往 33 St 方向，約 25 分鐘到中城。出站後轉地鐵 B/C 線往 Uptown 方向，到 86th St 站約 15 分鐘。出站步行 3 分鐘抵達 Barney Greengrass，剛好趕上 8:30 開門。全程約 55 分鐘。</div>
-      <span class="ti-tag">🚇 PATH 33 St → B/C 地鐵 86th St · 約 55 分鐘</span>
+      <div class="ti-name">Jersey City Journal Square → 上東城（80th St）</div>
+      <div class="ti-desc">步行 10 分鐘到 Journal Square PATH 站，搭 PATH 往 33 St 方向，約 25 分鐘到中城（34 St–Penn Station）。出站後轉乘 Q 線地鐵往 Uptown 方向，到 72nd St–2 Ave 站約 12 分鐘。出站沿 2nd Ave 往北走 8 個街區（約 10 分鐘）抵達 H&amp;H Bagels（1551 2nd Ave, 80th St）。全程約 55 分鐘。</div>
+      <span class="ti-tag">🚇 PATH 33 St → Q 線 72 St–2 Ave · 約 55 分鐘</span>
     </div>
     <div class="ti">
       <div class="ti-dot r"></div>
-      <div class="ti-time">08:30 AM · 早餐 🥯</div>
-      <div class="ti-name">Barney Greengrass（541 Amsterdam Ave）</div>
-      <div class="ti-desc">1908 年開業、紐約人稱之為「燻鱘魚之王」的百年傳奇貝果店，就在中央公園西側門口旁，86th St 站步行 3 分鐘。點一份燻鮭魚貝果三明治，坐下來吃完再走進公園，完美開場。</div>
+      <div class="ti-time">08:00 AM · 早餐 🥯</div>
+      <div class="ti-name">H&amp;H Bagels（1551 2nd Ave）</div>
+      <div class="ti-desc">1972 年創立的紐約代表性貝果品牌，外層金黃酥脆、內部鬆軟，招牌燻鮭魚貝果三明治人氣超高，也是《六人行》《慾望城市》《歡樂單身派對》和電影《電子情書》都出現過的貝果店。原本排的 Barney Greengrass 週一公休，後來一度改吃 Zabar's，這次換成這間跟今天主題更搭的 H&amp;H Bagels。點一份燻鮭魚貝果三明治，坐下來吃完再走進公園，完美開場。</div>
       <div class="rc">
-        <div class="rc-name">Barney Greengrass — 燻鱘魚之王</div>
-        <div class="rc-info"><span class="rc-star">⭐ 4.5</span> Google &nbsp;｜&nbsp; 541 Amsterdam Ave（86th St，上西區）｜ 週日 8:30am 開門<br>🥯 燻鮭魚貝果三明治（招牌）｜ 燻鱘魚拼盤 ｜ 奶油乳酪貝果<br>⚠️ <b>只收現金</b>，記得帶！每人 <b>$15–25 USD</b></div>
+        <div class="rc-name">H&amp;H Bagels — 紐約代表性貝果品牌</div>
+        <div class="rc-info"><span class="rc-star">⭐ 4.4</span> Google &nbsp;｜&nbsp; 1551 2nd Ave（80th St，上東城）｜ 週一 6:00am–4:00pm<br>🥯 燻鮭魚貝果三明治（招牌）｜ 經典原味、洋蔥貝果 ｜ 奶油乳酪抹醬<br>每人 <b>$12–20 USD</b></div>
       </div>
     </div>
     <div class="ti">
       <div class="ti-dot"></div>
       <div class="ti-time">09:15 AM</div>
       <div class="ti-name">🌿 中央公園晨走</div>
-      <div class="ti-desc">從 86th St 西側入口走進中央公園，往南走到 Bethesda Fountain 和 Bow Bridge 拍照——這兩個是中央公園最上鏡的地點。早上遊客少、光線好，感受真實紐約生活。</div>
+      <div class="ti-desc">從 H&amp;H Bagels 沿 2nd Ave 走進中央公園東側入口（79th St，近 Turtle Pond / Belvedere Castle），再往西南走到 Bethesda Fountain 和 Bow Bridge 拍照——這兩個是中央公園最上鏡的地點。早上遊客少、光線好，感受真實紐約生活，逛完直接往南到大都會博物館。</div>
       <span class="ti-tag">免費</span>
     </div>
     <div class="ti">
@@ -651,7 +840,7 @@ footer{background:#0d1525;color:rgba(255,255,255,.3);text-align:center;padding:2
       <div class="ti-time">10:30 AM</div>
       <div class="ti-name">🎨 大都會藝術博物館（The Met）</div>
       <div class="ti-desc">全球最大藝術博物館之一，1000 5th Ave。埃及神廟、歐洲印象派、古希臘雕塑、亞洲藝術廳⋯⋯六個人進去前先決定各自最想看什麼，分組後再集合效率最高。建議花 2.5 小時。</div>
-      <span class="ti-tag">建議票 $30/人（隨意）· 周日 10am-5pm</span>
+      <span class="ti-tag">建議票 $30/人（隨意）· 週一 10am-5pm</span>
     </div>
     <div class="ti">
       <div class="ti-dot"></div>
@@ -716,216 +905,28 @@ footer{background:#0d1525;color:rgba(255,255,255,.3);text-align:center;padding:2
       <div class="ti-dot"></div>
       <div class="ti-time">20:15 PM · 🌇 日落時刻</div>
       <div class="ti-name">🏝 Little Island（Pier 55）</div>
-      <div class="ti-desc">吃飽後從 Chelsea Market 步行約 15 分鐘到河邊的 Little Island——建在哈德遜河上、像花瓣一樣的浮島公園，有草坪、小型戶外劇場和河景觀景台。7/12 當地日落時間是 20:29，抵達後只要等 15 分鐘左右就是日落，不用在這裡耗太久，找個面西的草坪或觀景台位置，親眼看著太陽落進哈德遜河對岸的新澤西天際線，是全紐約最不擁擠的日落點之一，很適合當作今天的收尾。</div>
-      <span class="ti-tag">免費 · 建議停留至 20:29 日落</span>
+      <div class="ti-desc">吃飽後從 Chelsea Market 步行約 15 分鐘到河邊的 Little Island——建在哈德遜河上、像花瓣一樣的浮島公園，有草坪、小型戶外劇場和河景觀景台。7/13 當地日落時間是 20:28，週一、週二草坪區域會封閉維護，改坐河邊的鵝卵石階梯區或觀景台位置，一樣看得到太陽落進哈德遜河對岸的新澤西天際線，是全紐約最不擁擠的日落點之一，很適合當作這趟六人紐約行最後的收尾。</div>
+      <span class="ti-tag">免費 · 建議停留至 20:28 日落</span>
     </div>
     <div class="ti">
       <div class="ti-dot b"></div>
       <div class="ti-time">20:45 PM · 🏠 返回住宿</div>
       <div class="ti-name">Little Island → Jersey City Journal Square</div>
-      <div class="ti-desc">看完日落後，走路約 12 分鐘到 14th St PATH 站（14th & 8th Ave）。搭 PATH 直達 Journal Square 約 15 分鐘，再步行 10 分鐘回住宿。全程約 40 分鐘。</div>
+      <div class="ti-desc">看完日落後，走路約 12 分鐘到 14th St PATH 站（14th & 8th Ave）。搭 PATH 直達 Journal Square 約 15 分鐘，再步行 10 分鐘回住宿拿回寄放的行李。全程約 40 分鐘——這是六人紐約行最後一次搭 PATH，回去後準備隔天的機場交通。</div>
       <span class="ti-tag">🚇 PATH 14 St → Journal Square · 約 40 分鐘</span>
-    </div>
-  </div>
-
-  <div class="budget">
-    <h4>💰 Day 3 每人預估花費（USD）</h4>
-    <div class="br"><span>交通（地鐵）</span><span>$12</span></div>
-    <div class="br"><span>大都會藝術博物館</span><span>$30</span></div>
-    <div class="br"><span>午餐 Joe's Pizza</span><span>$10</span></div>
-    <div class="br"><span>Central Perk 咖啡 + 甜點</span><span>$20</span></div>
-    <div class="br"><span>Chelsea Market 晚餐</span><span>$35</span></div>
-    <div class="br"><span>飲料/小點</span><span>$8</span></div>
-    <div class="btotal"><span>合計</span><span class="amt">≈ $115 / 人</span></div>
-  </div>
-</div>
-
-<!-- ===== DAY 4 ===== -->
-<div class="day" id="d4">
-  <div class="day-tag">Day 04 · July 13, Monday</div>
-  <h2 class="day-h">下城曼哈頓<br>🗽 自由女神 × 💰 華爾街</h2>
-  <p class="day-sub">最後一天，一早搭渡輪前往 Liberty Island，在自由女神像腳下仰望這座 93 公尺高的美國精神象徵；回程後漫步金融區最核心地帶——華爾街交易所、摸 Charging Bull 沾財氣、9/11 紀念廣場靜默片刻——傍晚搭地鐵到 DUMBO 拍下曼哈頓橋的經典畫面，去 Pebble Beach 河邊把布魯克林大橋和天際線一起拍進照片，再搭地鐵回時代廣場吃頓道地美式謝幕晚餐，感受紐約夜晚最喧鬧的一面，為這趟六人紐約行畫上完美句點。</p>
-
-  <div class="mapbox">
-    <h4>📍 今日路線示意圖</h4>
-    <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
-      <rect width="560" height="320" fill="#f0ece4"/>
-      <g stroke="#ddd" stroke-width="1" fill="none">
-        <line x1="0" y1="80" x2="560" y2="80"/>
-        <line x1="0" y1="160" x2="560" y2="160"/>
-        <line x1="0" y1="240" x2="560" y2="240"/>
-        <line x1="140" y1="0" x2="140" y2="320"/>
-        <line x1="280" y1="0" x2="280" y2="320"/>
-        <line x1="420" y1="0" x2="420" y2="320"/>
-      </g>
-      <!-- New York Harbor -->
-      <rect x="0" y="232" width="560" height="88" fill="#c8e6f5" opacity="0.55"/>
-      <text x="280" y="302" font-size="9" fill="#4a9bc4" font-family="sans-serif" text-anchor="middle">New York Harbor</text>
-      <!-- Liberty Island -->
-      <ellipse cx="72" cy="272" rx="24" ry="14" fill="#c8e6c9" opacity="0.9"/>
-      <text x="54" y="268" font-size="8" fill="#2e7d32" font-family="sans-serif">Liberty</text>
-      <text x="58" y="279" font-size="8" fill="#2e7d32" font-family="sans-serif">Island</text>
-      <!-- Ellis Island -->
-      <ellipse cx="140" cy="262" rx="17" ry="9" fill="#c8e6c9" opacity="0.7"/>
-      <text x="127" y="265" font-size="7" fill="#2e7d32" font-family="sans-serif">Ellis Is.</text>
-      <!-- Ferry route (blue dashed): Battery Park → Liberty → Ellis → Battery Park -->
-      <polyline points="185,228 72,268 140,260 185,228" stroke="#4a9bc4" stroke-width="2" fill="none" stroke-dasharray="7,4"/>
-      <!-- Land route -->
-      <polyline points="185,228 210,200 210,172 200,150 290,150 360,168" stroke="#c9a84c" stroke-width="2.5" fill="none" stroke-dasharray="6,4"/>
-      <!-- 1 Battery Park -->
-      <circle cx="185" cy="228" r="10" fill="#162040"/>
-      <text x="201" y="224" font-size="10" fill="#162040" font-family="sans-serif">Battery Park ⛴</text>
-      <!-- 2 Statue of Liberty -->
-      <circle cx="72" cy="268" r="12" fill="#2e7d32"/>
-      <text x="34" y="254" font-size="10" fill="#162040" font-family="sans-serif">🗽 自由女神</text>
-      <!-- 3 Charging Bull -->
-      <circle cx="210" cy="200" r="10" fill="#c9a84c"/>
-      <text x="226" y="196" font-size="10" fill="#162040" font-family="sans-serif">Charging Bull 🐂</text>
-      <!-- 4 Wall Street -->
-      <circle cx="210" cy="172" r="10" fill="#162040"/>
-      <text x="226" y="176" font-size="10" fill="#162040" font-family="sans-serif">Wall Street 💰</text>
-      <!-- 5 9/11 Memorial + Oculus -->
-      <circle cx="200" cy="150" r="10" fill="#162040"/>
-      <text x="216" y="154" font-size="10" fill="#162040" font-family="sans-serif">9/11 Memorial + Oculus</text>
-      <!-- 6 Seaport Dinner -->
-      <circle cx="360" cy="168" r="10" fill="#d44a3a"/>
-      <text x="330" y="155" font-size="10" fill="#162040" font-family="sans-serif">🌊 Seaport 晚餐</text>
-      <!-- Numbers -->
-      <text x="181" y="233" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">1</text>
-      <text x="68" y="273" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">2</text>
-      <text x="206" y="205" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">3</text>
-      <text x="206" y="177" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">4</text>
-      <text x="196" y="155" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">5</text>
-      <text x="356" y="173" font-size="9" fill="white" font-family="sans-serif" font-weight="bold">6</text>
-      <!-- Legend -->
-      <line x1="20" y1="36" x2="46" y2="36" stroke="#4a9bc4" stroke-width="2" stroke-dasharray="7,4"/>
-      <text x="50" y="40" font-size="9" fill="#666" font-family="sans-serif">渡輪路線</text>
-      <line x1="110" y1="36" x2="136" y2="36" stroke="#c9a84c" stroke-width="2" stroke-dasharray="6,4"/>
-      <text x="140" y="40" font-size="9" fill="#666" font-family="sans-serif">步行路線</text>
-      <!-- Label -->
-      <text x="270" y="115" font-size="11" fill="#aaa" font-family="sans-serif" font-weight="bold" text-anchor="middle">Lower Manhattan</text>
-    </svg>
-    <a class="gmap-btn" href="https://www.google.com/maps/dir/135+Saint+Pauls+Ave,Jersey+City,NJ+07306/Battery+Park,New+York/Liberty+Island,New+York/Charging+Bull,New+York/New+York+Stock+Exchange,New+York/National+September+11+Memorial,New+York/DUMBO+Manhattan+Bridge+View,Brooklyn,New+York/Pebble+Beach+Brooklyn+Bridge+Park,New+York/Carmine's+200+W+44th+St+New+York/Times+Square,New+York" target="_blank" rel="noopener">📍 在 Google Maps 開啟 Day 4 路線</a>
-  </div>
-
-  <div class="tl">
-    <div class="ti">
-      <div class="ti-dot b"></div>
-      <div class="ti-time">07:30 AM · 🏠 從住宿出發</div>
-      <div class="ti-name">Jersey City Journal Square → Battery Park（最近的一天！）</div>
-      <div class="ti-desc">今天是四天中交通最方便的一天！步行 10 分鐘到 Journal Square PATH 站，搭 PATH 直達 World Trade Center（WTC）站，約 20 分鐘。出站後步行 7–10 分鐘即到 Battery Park 的 Castle Clinton 取票口，比從中城出發省 20 分鐘。全程約 35 分鐘，可以從容取票、安檢，趕上 8:30 的渡輪。</div>
-      <span class="ti-tag">🚇 PATH Journal Square → WTC · $2.90 · 約 35 分鐘 · 最快！</span>
-    </div>
-    <div class="ti">
-      <div class="ti-dot b"></div>
-      <div class="ti-time">08:30 AM</div>
-      <div class="ti-name">⛴ Statue Cruises 渡輪出發（Battery Park）</div>
-      <div class="ti-desc">到 Battery Park 的 Castle Clinton 取票口取票，提前 30 分鐘到場，通過安檢後登船出發。</div>
-      <div class="special">
-        <div class="badge">🗽 自由女神島渡輪</div>
-        <h3>Statue Cruises — Liberty &amp; Ellis Island</h3>
-        <p>📍 出發：Castle Clinton, Battery Park（地鐵 Bowling Green 站旁）<br>🎫 票價：<b>約 $24 USD / 人</b>（含 Ellis Island）｜<b>提前在 statuecruises.com 購票</b><br>⏰ 渡輪每 20–30 分鐘一班，往返+參觀約 3 小時<br><br>🗽 <b>Liberty Island</b>：神像基座免費進入；<b>皇冠層（Crown）需特別預訂</b>，通常提前數月售罄<br>🏛 <b>Ellis Island</b>：移民博物館，回程順道參觀，記錄美國移民歷史<br><br>💡 去程坐船右側最靠近自由女神，回程坐左側欣賞曼哈頓天際線</p>
-      </div>
-    </div>
-    <div class="ti">
-      <div class="ti-dot"></div>
-      <div class="ti-time">09:00–11:30 AM</div>
-      <div class="ti-name">🗽 Liberty Island 自由女神像</div>
-      <div class="ti-desc">踏上 Liberty Island，93 公尺高的自由女神像從這裡看才有真正的壓迫感！可以進入基座（免費），或爬上皇冠層俯瞰紐約港。Island 上還有解說牌和女神像博物館，能了解這座 1886 年法美友誼之作的建造歷史。回程順道停靠 Ellis Island 移民博物館。</div>
-      <span class="ti-tag">基座免費 · 皇冠另購 · 含 Ellis Island</span>
-    </div>
-    <div class="ti">
-      <div class="ti-dot r"></div>
-      <div class="ti-time">12:30 PM · 午餐</div>
-      <div class="ti-name">🌮 Los Tacos No. 1（金融區）</div>
-      <div class="ti-desc">從 Battery Park 步行 8 分鐘到 Exchange Place，就在華爾街南邊，順路吃完就能接著逛華爾街。晚點傍晚還會吃 Joe's Pizza，中午先來點道地墨西哥塔可換個口味。</div>
-      <div class="rc">
-        <div class="rc-name">Los Tacos No. 1 — Wall Street</div>
-        <div class="rc-info"><span class="rc-star">⭐ 4.6</span> Google &nbsp;｜&nbsp; 67 Exchange Pl, New York, NY 10005（金融區）｜ 11am–10pm<br>紐約人氣爆棚的塔可攤，招牌 Adobada（醃豬肉）、Al Pastor、酪梨玉米餅（Quesadilla）都必點，站著吃、無座位、翻桌快。每人 <b>$15–20 USD</b></div>
-      </div>
-    </div>
-    <div class="ti">
-      <div class="ti-dot"></div>
-      <div class="ti-time">13:30 PM</div>
-      <div class="ti-name">💰 Wall Street 華爾街</div>
-      <div class="ti-desc">從 Stone Street 步行 3 分鐘即到 Wall Street。漫步全球最重要的金融街道，經過<b>紐約證券交易所（NYSE）</b>莊嚴的希臘式廊柱門面、<b>Federal Hall</b>（喬治華盛頓就職典禮地，免費入內）、以及建於 1697 年的<b>Trinity Church</b>（免費，漢密頓長眠於此教堂墓地）。</div>
-      <span class="ti-tag">免費 · Wall St / Broad St 地鐵站步行 2 分鐘</span>
-    </div>
-    <div class="ti">
-      <div class="ti-dot"></div>
-      <div class="ti-time">14:30 PM</div>
-      <div class="ti-name">🐂 Charging Bull &amp; Fearless Girl</div>
-      <div class="ti-desc">從 Wall St 往南走 3 分鐘到 Bowling Green，全球最知名的銅牛雕像！摸牛角沾財氣，六個人一起拍合照是必備行程。旁邊的「無畏女孩」雕像與銅牛四目相對，是另一個打卡亮點。</div>
-      <span class="ti-tag">免費 · Bowling Green 地鐵站旁</span>
-    </div>
-    <div class="ti">
-      <div class="ti-dot"></div>
-      <div class="ti-time">15:30 PM</div>
-      <div class="ti-name">🕊 9/11 紀念廣場 &amp; Oculus</div>
-      <div class="ti-desc">步行 8 分鐘到 9/11 National Memorial——兩個巨型瀑布水池靜默莊嚴，池邊刻著 2977 位罹難者的名字。旁邊的 Oculus 是 Santiago Calatrava 設計、像展翅鳥兒的白色地鐵站，是紐約最美的建築之一，可以免費進去拍照逛逛。</div>
-      <span class="ti-tag">紀念廣場免費 · Oculus 免費進入</span>
-    </div>
-    <div class="ti">
-      <div class="ti-dot b"></div>
-      <div class="ti-time">16:15 PM</div>
-      <div class="ti-name">🚇 搭地鐵到 DUMBO</div>
-      <div class="ti-desc">從 9/11 Memorial 步行 5 分鐘到 Fulton St 地鐵站，搭 A/C 線往 Brooklyn 方向 2 站到 High St–Brooklyn Bridge，出站再步行 7 分鐘到 Manhattan Bridge View。走了一整天的自由女神島和華爾街，這段先用地鐵省腳力。</div>
-      <span class="ti-tag">🚇 A/C 地鐵 Fulton St → High St · $2.90 · 約 20 分鐘</span>
-    </div>
-    <div class="ti">
-      <div class="ti-dot"></div>
-      <div class="ti-time">16:45 PM</div>
-      <div class="ti-name">📸 DUMBO · Manhattan Bridge View</div>
-      <div class="ti-desc">走到 Washington St 和 Water St 路口，就是那張曼哈頓橋框住的經典照！六個人輪流拍、也可以合照，傍晚時分光線正好。</div>
-      <span class="ti-tag">免費 · 傍晚光線最美</span>
-    </div>
-    <div class="ti">
-      <div class="ti-dot"></div>
-      <div class="ti-time">17:00 PM</div>
-      <div class="ti-name">🏖 Pebble Beach</div>
-      <div class="ti-desc">從 Manhattan Bridge View 沿河濱步行 5 分鐘就到，是 Brooklyn Bridge Park 裡一小段鋪滿鵝卵石的河岸，正對曼哈頓大橋和下曼哈頓天際線，人潮比正式拍照點少很多，很適合坐下來吹風、踩踩石頭，在這裡把布魯克林大橋和天際線一起拍進照片。</div>
-      <span class="ti-tag">免費 · 適合坐下來放空</span>
-    </div>
-    <div class="ti">
-      <div class="ti-dot b"></div>
-      <div class="ti-time">17:25 PM</div>
-      <div class="ti-name">🚇 搭地鐵到時代廣場</div>
-      <div class="ti-desc">從 Pebble Beach 步行約 10 分鐘到 York St 站，搭 F 線一班車直達 42 St–Bryant Park，不用轉乘，約 25–30 分鐘，出站走 3 分鐘就是時代廣場。今天不走布魯克林橋了，直接用地鐵把體力留到晚上。</div>
-      <span class="ti-tag">🚇 F 線 York St → 42 St–Bryant Park · $2.90 · 約 30 分鐘</span>
-    </div>
-    <div class="ti">
-      <div class="ti-dot r"></div>
-      <div class="ti-time">18:30 PM · 最後晚餐</div>
-      <div class="ti-name">🍝 Carmine's（Times Square）</div>
-      <div class="ti-desc">紐約經營超過 35 年的南義家庭式餐廳，就在百老匯劇院區中心，離時代廣場步行 5 分鐘。菜是家庭式大份共享，六個人一起點反而最划算，吃完直接走出去就是時代廣場的霓虹燈牆，很適合當這趟旅程的謝幕晚餐。</div>
-      <div class="rc">
-        <div class="rc-name">Carmine's — Times Square</div>
-        <div class="rc-info"><span class="rc-star">⭐ 4.5</span> Google &nbsp;｜&nbsp; 200 W 44th St, New York, NY 10036（劇院區）<br>⏰ 每日約 11:30–23:00<br>招牌雞肉帕瑪森、伏特加醬寬扁麵、肉丸都走大份共享路線，六人一起點 3–4 道主菜綽綽有餘。每人 <b>$40–55 USD</b><br>📅 訂位：<a href="https://carminesnyc.com/reservations" target="_blank" rel="noopener" style="color:var(--red)">carminesnyc.com/reservations</a></div>
-      </div>
-    </div>
-    <div class="ti">
-      <div class="ti-dot r"></div>
-      <div class="ti-time">20:15 PM</div>
-      <div class="ti-name">✨ 最後的紐約夜晚</div>
-      <div class="ti-desc">吃完飯就在時代廣場走走，感受這個全世界最喧鬧的十字路口在夜晚的樣子——LED 廣告牆、人潮、霓虹燈，跟 Day 1 白天來的印象完全不同，帶走這四天的紐約記憶，明天啟程回家。</div>
-    </div>
-    <div class="ti">
-      <div class="ti-dot b"></div>
-      <div class="ti-time">21:00 PM · 🏠 返回住宿</div>
-      <div class="ti-name">Times Square → Jersey City Journal Square</div>
-      <div class="ti-desc">從 Times Square 往南步行約 10 分鐘，到 33rd St PATH 站（33rd & 6th Ave）。搭 PATH 直達 Journal Square 約 25 分鐘，再步行 10 分鐘回住宿。全程約 45 分鐘。明天記得 10AM 退房，先整理行李！</div>
-      <span class="ti-tag">🚇 PATH 33 St → Journal Square · 約 45 分鐘 · 明天 10AM 退房</span>
     </div>
   </div>
 
   <div class="budget">
     <h4>💰 Day 4 每人預估花費（USD）</h4>
     <div class="br"><span>交通（地鐵）</span><span>$12</span></div>
-    <div class="br"><span>🗽 自由女神渡輪票</span><span>$24</span></div>
-    <div class="br"><span>午餐 Los Tacos No. 1</span><span>$18</span></div>
-    <div class="br"><span>晚餐 Carmine's</span><span>$48</span></div>
+    <div class="br"><span>早餐 H&amp;H Bagels</span><span>$18</span></div>
+    <div class="br"><span>大都會藝術博物館</span><span>$30</span></div>
+    <div class="br"><span>午餐 Joe's Pizza</span><span>$10</span></div>
+    <div class="br"><span>Central Perk 咖啡 + 甜點</span><span>$20</span></div>
+    <div class="br"><span>Chelsea Market 晚餐</span><span>$35</span></div>
     <div class="br"><span>飲料/小點</span><span>$8</span></div>
-    <div class="btotal"><span>合計</span><span class="amt">≈ $110 / 人</span></div>
+    <div class="btotal"><span>合計</span><span class="amt">≈ $133 / 人</span></div>
   </div>
 </div>
 
